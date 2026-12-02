@@ -114,6 +114,9 @@ export class PassTiersController {
   private rejoinCompleteTimeout: number | null = null;
   private snapBackTimeout: number | null = null;
   private visibilityRejoinTimeout: number | null = null;
+  private soldOutObserver: IntersectionObserver | null = null;
+  private soldOutResetObserver: IntersectionObserver | null = null;
+  private soldOutTriggerTimers: Set<number> = new Set();
   private abortController: AbortController = new AbortController();
 
   constructor(container: HTMLElement) {
@@ -407,6 +410,7 @@ export class PassTiersController {
     `;
 
     this.attachEvents();
+    this.setupSoldOutStampObservers();
   }
 
   private attachEvents() {
@@ -730,12 +734,110 @@ export class PassTiersController {
     }
   }
 
+  private clearSoldOutStampObserver() {
+    if (this.soldOutObserver) {
+      this.soldOutObserver.disconnect();
+      this.soldOutObserver = null;
+    }
+    if (this.soldOutResetObserver) {
+      this.soldOutResetObserver.disconnect();
+      this.soldOutResetObserver = null;
+    }
+    this.soldOutTriggerTimers.forEach((timerId) => {
+      window.clearTimeout(timerId);
+    });
+    this.soldOutTriggerTimers.clear();
+  }
+
+  private setupSoldOutStampObservers() {
+    this.clearSoldOutStampObserver();
+
+    const soldOutCards = this.container.querySelectorAll<HTMLElement>('.pass-tier-card.is-sold-out');
+    if (soldOutCards.length === 0) return;
+
+    const triggerStamp = (card: HTMLElement, forceReplay = false) => {
+      if (forceReplay) {
+        card.classList.remove('is-stamp-active');
+        void card.offsetWidth;
+      } else if (card.classList.contains('is-stamp-active')) {
+        return;
+      }
+      card.classList.add('is-stamp-active');
+    };
+
+    const scheduleArmForCard = (card: HTMLElement) => {
+      if (card.classList.contains('is-stamp-active')) return;
+      const cardStillEntering =
+        card.classList.contains('sr-init') && !card.classList.contains('sr-settled');
+      const settleLeadMs = cardStillEntering ? 120 : 20;
+      const timerId = window.setTimeout(() => {
+        this.soldOutTriggerTimers.delete(timerId);
+        triggerStamp(card, false);
+      }, settleLeadMs);
+      this.soldOutTriggerTimers.add(timerId);
+    };
+
+    soldOutCards.forEach((card) => {
+      card.addEventListener(
+        'click',
+        () => {
+          sound.playClick(320, 0.03);
+          triggerStamp(card, true);
+        },
+        { signal: this.abortController.signal }
+      );
+    });
+
+    if (typeof IntersectionObserver === 'undefined') {
+      soldOutCards.forEach((card) => triggerStamp(card, false));
+      return;
+    }
+
+    this.soldOutObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.45) continue;
+          const card = (entry.target as HTMLElement).closest<HTMLElement>('.pass-tier-card.is-sold-out');
+          if (!card) continue;
+          scheduleArmForCard(card);
+        }
+      },
+      {
+        root: null,
+        rootMargin: '0px 0px -4% 0px',
+        threshold: [0.45]
+      }
+    );
+
+    // Reset only when the entire card scrolls completely out of view so returning replays cleanly
+    this.soldOutResetObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) continue;
+          const card = entry.target as HTMLElement;
+          card.classList.remove('is-stamp-active');
+        }
+      },
+      {
+        root: null,
+        threshold: 0
+      }
+    );
+
+    soldOutCards.forEach((card) => {
+      const priceBlock = card.querySelector<HTMLElement>('.tier-price-block') ?? card;
+      this.soldOutObserver?.observe(priceBlock);
+      this.soldOutResetObserver?.observe(card);
+    });
+  }
+
   private clearAllTimers() {
     this.clearAutoRejoin();
     this.clearTearCompleteTimeout();
     this.clearRejoinCompleteTimeout();
     this.clearSnapBackTimeout();
     this.clearVisibilityRejoinTimeout();
+    this.clearSoldOutStampObserver();
   }
 
   private triggerTear() {
