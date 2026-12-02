@@ -24,7 +24,7 @@ const initApp = () => {
   const menuDrawer = document.getElementById('menu-drawer');
   const drawerCloseBtn = document.getElementById('drawer-close-btn');
   const drawerBackdrop = document.getElementById('drawer-backdrop');
-  const drawerLinks = document.querySelectorAll('.drawer-nav-item, .drawer-social-btn');
+  const drawerLinks = document.querySelectorAll('.drawer-nav-item, .drawer-social-btn, #btn-drawer-sponsor');
   const mainEl = document.querySelector<HTMLElement>('main');
   const footerEl = document.getElementById('footer');
 

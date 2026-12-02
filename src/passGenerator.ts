@@ -619,7 +619,29 @@ export class PassGeneratorController {
     const stage = this.container.querySelector<HTMLElement>('.pass-preview-stage');
     const clip = this.container.querySelector<HTMLElement>('.lanyard-clip');
     const glare = card?.querySelector<HTMLElement>('.pass-foil-glare') ?? null;
+    const gyroHint = stage?.querySelector<HTMLElement>('.pass-gyro-hint') ?? null;
     if (!card || !stage) return;
+
+    const devOrientApi =
+      typeof DeviceOrientationEvent !== 'undefined'
+        ? (DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> })
+        : undefined;
+    const needsExplicitPermission = typeof devOrientApi?.requestPermission === 'function';
+    const isSecure = typeof window === 'undefined' || window.isSecureContext !== false;
+    const supportsHover =
+      typeof window === 'undefined' || typeof window.matchMedia !== 'function'
+        ? true
+        : window.matchMedia('(hover: hover)').matches;
+    let gyroHintSynced = false;
+    let gyroBaseBeta: number | null = null;
+
+    if (gyroHint) {
+      if (!isSecure) {
+        gyroHint.textContent = '[SWIPE BADGE TO SWING · OPEN ON HTTPS OR LOCALHOST FOR TILT]';
+      } else if (needsExplicitPermission) {
+        gyroHint.textContent = '[TAP HERE OR BADGE TO ENABLE TILT · SWIPE ANYTIME]';
+      }
+    }
 
     const clamp = (val: number, min: number, max: number) => Math.max(min, Math.min(max, val));
 
@@ -818,7 +840,7 @@ export class PassGeneratorController {
 
     // 1. Desktop Hover Tracking (pointer events on stage to avoid edge flicker)
     stage.addEventListener('pointerenter', (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || isDragging) return;
+      if (e.pointerType !== 'mouse' || !supportsHover || isDragging) return;
       isHovering = true;
       const { nx, ny } = getNormalizedPointer(e.clientX, e.clientY);
       targetZ = -nx * 5.4;
@@ -830,7 +852,7 @@ export class PassGeneratorController {
     }, { signal: physicsSignal });
 
     stage.addEventListener('pointermove', (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || isDragging) return;
+      if (e.pointerType !== 'mouse' || !supportsHover || isDragging) return;
       isHovering = true;
       const { nx, ny } = getNormalizedPointer(e.clientX, e.clientY);
       targetZ = -nx * 5.4;
@@ -841,28 +863,55 @@ export class PassGeneratorController {
     }, { signal: physicsSignal });
 
     stage.addEventListener('pointerleave', (e: PointerEvent) => {
-      if (e.pointerType === 'touch' || isDragging) return;
+      if (e.pointerType !== 'mouse' || !supportsHover || isDragging) return;
       isHovering = false;
       resetTargetsToRest();
       sound.playHover(540, 0.015);
       ensurePhysicsLoop();
     }, { signal: physicsSignal });
 
+    const attachGyroListener = () => {
+      if (!this.orientationHandler || typeof DeviceOrientationEvent === 'undefined') return;
+      window.removeEventListener('deviceorientation', this.orientationHandler);
+      window.addEventListener('deviceorientation', this.orientationHandler, {
+        passive: true,
+        signal: physicsSignal
+      });
+    };
+
+    const requestBadgeGyroPermission = () => {
+      if (!isSecure || !needsExplicitPermission || gyroPermissionRequested) return;
+      gyroPermissionRequested = true;
+      devOrientApi
+        ?.requestPermission?.()
+        .then((res: string) => {
+          if (res === 'granted') {
+            gyroActive = true;
+            attachGyroListener();
+            if (gyroHint && !gyroHintSynced) {
+              gyroHintSynced = true;
+              gyroHint.textContent = '[GYRO ACTIVE // TILT PHONE OR SWIPE TO SWING]';
+            }
+          } else if (gyroHint) {
+            gyroHint.textContent = '[SWIPE OR TAP BADGE TO SWING]';
+          }
+        })
+        .catch(() => {
+          // iOS Safari may require click/touchend rather than pointerdown; allow retry
+          gyroPermissionRequested = false;
+        });
+    };
+
+    card.addEventListener('click', requestBadgeGyroPermission, { signal: physicsSignal });
+    gyroHint?.addEventListener('click', requestBadgeGyroPermission, { signal: physicsSignal });
+
     // 2. Unified Grab, Drag, Flick & Click Impulse on Card
     card.addEventListener('pointerdown', (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
 
-      // Request DeviceOrientation permission on iOS Safari on first touch gesture
-      if (e.pointerType === 'touch' && !gyroPermissionRequested) {
-        gyroPermissionRequested = true;
-        if (typeof (DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> })?.requestPermission === 'function') {
-          (DeviceOrientationEvent as unknown as { requestPermission: () => Promise<string> })
-            .requestPermission()
-            .then((res: string) => {
-              if (res === 'granted') gyroActive = true;
-            })
-            .catch(() => {});
-        }
+      if (e.pointerType === 'touch') {
+        isHovering = false;
+        requestBadgeGyroPermission();
       }
 
       if (e.pointerType === 'mouse') {
@@ -1016,15 +1065,24 @@ export class PassGeneratorController {
       if (isDragging || isHovering || !this.isStageVisible) return;
       if (e.gamma !== null && e.gamma !== undefined) {
         gyroActive = true;
+        if (gyroHint && !gyroHintSynced) {
+          gyroHintSynced = true;
+          gyroHint.textContent = '[GYRO ACTIVE // TILT PHONE OR SWIPE TO SWING]';
+        }
         const isLandscape =
           (typeof screen !== 'undefined' && screen.orientation?.type?.includes('landscape')) ||
           Math.abs((window as unknown as { orientation?: number }).orientation ?? 0) === 90;
-        const rollAngle = isLandscape ? (e.beta ?? 0) : e.gamma;
-        const clampedGamma = clamp(rollAngle, -25, 25);
-        const nextZ = -(clampedGamma / 25) * 8.0;
-        const nextY = (clampedGamma / 25) * 5.5;
-        const clampedBeta = clamp((e.beta ?? 35) - 35, -20, 20);
-        const nextX = -(clampedBeta / 20) * 4.5;
+        const rawBeta = e.beta ?? 35;
+        if (gyroBaseBeta === null) {
+          gyroBaseBeta = clamp(rawBeta, 10, 75);
+        }
+        const rollAngle = isLandscape ? rawBeta : e.gamma;
+        const pitchDelta = isLandscape ? e.gamma : rawBeta - gyroBaseBeta;
+        const clampedGamma = clamp(rollAngle, -18, 18);
+        const nextZ = -(clampedGamma / 18) * 11.5;
+        const nextY = (clampedGamma / 18) * 9.5;
+        const clampedPitch = clamp(pitchDelta, -18, 18);
+        const nextX = -(clampedPitch / 18) * 7.5;
 
         if (
           Math.abs(nextZ - gyroTargetZ) > 0.05 ||
@@ -1048,7 +1106,7 @@ export class PassGeneratorController {
         (entries) => {
           this.isStageVisible = entries.some((entry) => entry.isIntersecting);
           if (this.isStageVisible) {
-            if (isHovering || hasPendingMotion()) {
+            if (isHovering || hasPendingMotion() || gyroActive) {
               ensurePhysicsLoop();
             }
           } else if (this.physicsRafId !== null) {
@@ -1062,7 +1120,9 @@ export class PassGeneratorController {
       this.stageObserver.observe(stage);
     }
 
-    window.addEventListener('deviceorientation', this.orientationHandler, { passive: true });
+    if (!needsExplicitPermission) {
+      attachGyroListener();
+    }
   }
 
   private showToast(message: string) {

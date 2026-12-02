@@ -634,6 +634,19 @@ footer {
 
 .pass-gyro-hint {
   display: none;
+  cursor: pointer;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .pass-gyro-hint {
+    display: block;
+    text-align: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--color-vermilion);
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
 }
 
 .scd-hero-subline {
@@ -4053,6 +4066,8 @@ footer {
 }
 
 .pass-tier-card {
+  position: relative;
+  overflow: hidden;
   background-color: #FFFFFF;
   border: 2px solid var(--color-black);
   box-shadow: 6px 6px 0px var(--color-black);
@@ -4069,6 +4084,62 @@ footer {
 
 .pass-tier-card.tier-featured {
   border-top: 6px solid var(--color-vermilion);
+}
+
+.pass-tier-card.tier-soldout {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.tier-card-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding: 26px 24px;
+  background-color: var(--color-cream-light);
+  border: 2px dashed rgba(1, 1, 1, 0.48);
+  box-shadow: 4px 4px 0px rgba(1, 1, 1, 0.22);
+}
+
+.pass-tier-card.is-sold-out.is-sr-visible .tier-card-shell {
+  animation: soldOutCardImpact 260ms 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes soldOutCardImpact {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    box-shadow: 4px 4px 0px rgba(1, 1, 1, 0.22);
+  }
+
+  32% {
+    transform: translateY(2.5px) rotate(-0.35deg);
+    box-shadow: 2px 1.5px 0px rgba(1, 1, 1, 0.28);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg);
+    box-shadow: 4px 4px 0px rgba(1, 1, 1, 0.22);
+  }
+}
+
+.pass-tier-card.tier-soldout .tier-title {
+  color: rgba(1, 1, 1, 0.62);
+}
+
+.pass-tier-card.tier-soldout .tier-tagline,
+.pass-tier-card.tier-soldout .tier-inclusions-list {
+  opacity: 0.65;
+}
+
+.pass-tier-card.tier-soldout .tier-status-badge {
+  background-color: var(--color-black);
+  color: var(--color-cream);
+  border-color: var(--color-black);
 }
 
 .pass-tier-card.tier-pro {
@@ -4132,6 +4203,7 @@ footer {
 }
 
 .tier-price-block {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -4139,6 +4211,11 @@ footer {
   border: 1px solid var(--color-black);
   padding: 12px 14px;
   margin-bottom: 14px;
+}
+
+.pass-tier-card.tier-soldout .tier-price-block {
+  background-color: rgba(205, 195, 175, 0.45);
+  border-color: rgba(1, 1, 1, 0.35);
 }
 
 .pass-tier-card.tier-pro .tier-price-block {
@@ -4158,6 +4235,44 @@ footer {
   color: var(--color-vermilion);
 }
 
+.pass-tier-card.tier-soldout .tier-price {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  color: rgba(1, 1, 1, 0.42);
+}
+
+.pass-tier-card.tier-soldout .tier-price::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -4px;
+  top: 52%;
+  height: 3.5px;
+  background-color: var(--color-vermilion);
+  transform: translateY(-50%) scaleX(1);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.pass-tier-card.is-sold-out.sr-init:not(.is-sr-visible) .tier-price::after {
+  transform: translateY(-50%) scaleX(0);
+}
+
+.pass-tier-card.is-sold-out.is-sr-visible .tier-price::after {
+  animation: strikeSwipeDraw 260ms 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes strikeSwipeDraw {
+  0% {
+    transform: translateY(-50%) scaleX(0);
+  }
+
+  100% {
+    transform: translateY(-50%) scaleX(1);
+  }
+}
+
 .pass-tier-card.tier-pro .tier-price {
   color: var(--color-cream);
 }
@@ -4166,6 +4281,86 @@ footer {
   font-size: 0.65rem;
   font-weight: 700;
   color: var(--color-muted-grey-readable);
+}
+
+.pass-tier-card.tier-soldout .tier-price-sub {
+  color: var(--color-brown);
+}
+
+/* Early Bird Rubber Ink Stamp Overlay */
+.tier-soldout-stamp {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border: 3px solid var(--color-vermilion);
+  outline: 1.5px solid var(--color-vermilion);
+  outline-offset: -5px;
+  background-color: rgba(255, 255, 255, 0.94);
+  background-image: radial-gradient(rgba(253, 11, 3, 0.09) 1px, transparent 1px);
+  background-size: 5px 5px;
+  color: var(--color-vermilion);
+  box-shadow: 2px 2px 0px rgba(1, 1, 1, 0.18), 0 0 0 1px rgba(253, 11, 3, 0.1);
+  pointer-events: none;
+  user-select: none;
+  transform: translateY(-50%) rotate(-11deg) scale(1);
+  transform-origin: center center;
+}
+
+.tier-soldout-stamp .stamp-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tier-soldout-stamp .stamp-main {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pass-tier-card.is-sold-out.sr-init:not(.is-sr-visible) .tier-soldout-stamp {
+  opacity: 0;
+  transform: translateY(-50%) rotate(-22deg) scale(2.15);
+}
+
+.pass-tier-card.is-sold-out.is-sr-visible .tier-soldout-stamp {
+  animation: inkStampSlam 420ms 400ms cubic-bezier(0.22, 1.38, 0.36, 1) both;
+}
+
+@keyframes inkStampSlam {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) rotate(-22deg) scale(2.2);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-9deg) scale(0.94);
+  }
+
+  80% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-12.5deg) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-11deg) scale(1);
+  }
 }
 
 .pass-tier-card.tier-pro .tier-price-sub {
@@ -4239,6 +4434,23 @@ footer {
   cursor: not-allowed;
 }
 
+.tier-soldout-btn {
+  background-color: var(--color-cream-dark);
+  color: rgba(1, 1, 1, 0.56);
+  border-color: rgba(1, 1, 1, 0.42);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.82;
+}
+
+.tier-soldout-btn:hover,
+.tier-soldout-btn:active {
+  transform: none !important;
+  box-shadow: none !important;
+  background-color: var(--color-cream-dark);
+  color: rgba(1, 1, 1, 0.56);
+}
+
 .pass-tier-card.tier-pro .tier-disabled-btn {
   background-color: #1A1A1A;
   color: var(--color-cream);
@@ -4256,6 +4468,22 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .ticket-stub-claimed {
     transition: none !important;
+  }
+
+  .pass-tier-card.is-sold-out.is-sr-visible .tier-card-shell {
+    animation: none !important;
+    transform: none;
+  }
+
+  .pass-tier-card.is-sold-out.is-sr-visible .tier-price::after {
+    animation: none !important;
+    transform: translateY(-50%) scaleX(1);
+  }
+
+  .pass-tier-card.is-sold-out.is-sr-visible .tier-soldout-stamp {
+    animation: none !important;
+    opacity: 1;
+    transform: translateY(-50%) rotate(-11deg) scale(1);
   }
 }
 
@@ -5276,6 +5504,16 @@ footer {
     box-shadow: 4px 4px 0px var(--color-black);
   }
 
+  .pass-tier-card.tier-soldout {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .tier-card-shell {
+    padding: 18px 16px;
+    box-shadow: 4px 4px 0px rgba(1, 1, 1, 0.22);
+  }
+
   .tier-tagline {
     font-size: 0.74rem;
     line-height: 1.5;
@@ -5283,6 +5521,17 @@ footer {
 
   .tier-inclusions-list {
     font-size: 0.72rem;
+  }
+
+  .tier-soldout-stamp {
+    right: 8px;
+    padding: 5px 10px;
+    border-width: 2.5px;
+    outline-offset: -4px;
+  }
+
+  .tier-soldout-stamp .stamp-main {
+    font-size: 0.98rem;
   }
 
   .ticket-stub-card {

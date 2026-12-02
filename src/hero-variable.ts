@@ -67,6 +67,7 @@ export class HeroVariableController {
   private lastActiveCharIndex: number = -1;
   private isHeroVisible: boolean = true;
   private isDestroyed: boolean = false;
+  private orientationHandler: ((e: DeviceOrientationEvent) => void) | null = null;
 
   private heroObserver: IntersectionObserver | null = null;
   private resizeObserver: ResizeObserver | null = null;
@@ -314,6 +315,7 @@ export class HeroVariableController {
     container.addEventListener(
       'click',
       (e: MouseEvent) => {
+        this.requestGyroPermission();
         if (this.pointerMovedFar) {
           this.pointerMovedFar = false;
           return;
@@ -376,7 +378,7 @@ export class HeroVariableController {
     }
 
     // Gyroscope tilt reaction for mobile hero variable typography (with landscape axis swap)
-    const onOrientation = (e: DeviceOrientationEvent) => {
+    this.orientationHandler = (e: DeviceOrientationEvent) => {
       if (!this.isHeroVisible || this.isDestroyed) return;
       if (e.gamma !== null && e.gamma !== undefined) {
         this.gyroActive = true;
@@ -404,7 +406,9 @@ export class HeroVariableController {
       }
     };
 
-    window.addEventListener('deviceorientation', onOrientation, { passive: true, signal });
+    if (typeof DeviceOrientationEvent !== 'undefined') {
+      window.addEventListener('deviceorientation', this.orientationHandler, { passive: true, signal });
+    }
   }
 
   private resolveCharIndex(clientX: number, clientY: number, target: EventTarget | null): number {
@@ -467,12 +471,28 @@ export class HeroVariableController {
 
   private requestGyroPermission() {
     if (this.gyroPermissionRequested) return;
+    if (typeof window !== 'undefined' && window.isSecureContext === false) return;
     this.gyroPermissionRequested = true;
     const devOrient = typeof DeviceOrientationEvent !== 'undefined'
       ? (DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> })
       : undefined;
     if (devOrient && typeof devOrient.requestPermission === 'function') {
-      devOrient.requestPermission().catch(() => {});
+      devOrient
+        .requestPermission()
+        .then((res: string) => {
+          if (res === 'granted' && !this.isDestroyed && this.orientationHandler) {
+            this.gyroActive = true;
+            window.removeEventListener('deviceorientation', this.orientationHandler);
+            window.addEventListener('deviceorientation', this.orientationHandler, {
+              passive: true,
+              signal: this.abortController.signal
+            });
+          }
+        })
+        .catch(() => {
+          // Allow retry on explicit click/touchend if pointerdown wasn't accepted as activation
+          this.gyroPermissionRequested = false;
+        });
     }
   }
 

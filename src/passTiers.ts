@@ -21,7 +21,8 @@ export interface PassTierCard {
   priceSub: string;
   tagline: string;
   isOpen: boolean;
-  variant: 'featured' | 'standard' | 'pro';
+  isSoldOut?: boolean;
+  variant: 'featured' | 'standard' | 'pro' | 'soldout';
   checkoutUrl?: string;
   highlightedPerk?: string;
   inclusions: string[];
@@ -43,13 +44,13 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
     id: 'tier-early-bird',
     number: '01',
     name: 'EARLY BIRD PASS',
-    badge: 'ACTIVE NOW // LIMITED SEATS',
+    badge: 'PHASE 01 // SOLD OUT',
     price: '₹299',
-    priceSub: 'EXCLUSIVE INTRODUCTORY PRICE',
-    tagline: 'Be an early bird and secure your seat at AWS Student Community Day Pune 2026 at an introductory price.',
-    isOpen: true,
-    variant: 'featured',
-    checkoutUrl: 'https://konfhub.com/aws-student-community-day-pune-2026',
+    priceSub: 'PHASE 01 CLOSED',
+    tagline: 'Initial Phase 01 Early Bird allocation has completely filled.',
+    isOpen: false,
+    isSoldOut: true,
+    variant: 'soldout',
     inclusions: [
       'Full-day access to the conference',
       'Breakfast and delicious lunch',
@@ -62,12 +63,13 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
     id: 'tier-regular',
     number: '02',
     name: 'REGULAR PASS',
-    badge: 'PHASE 02 // UNLOCKS NEXT',
-    price: '₹ X99',
-    priceSub: 'RELEASING AFTER EARLY BIRD',
-    tagline: 'Standard all-access conference pass opening once the initial Early Bird allocation closes.',
-    isOpen: false,
-    variant: 'standard',
+    badge: 'ACTIVE NOW // PHASE 02 LIVE',
+    price: '₹399',
+    priceSub: 'STANDARD IN-PERSON DELEGATE PASS',
+    tagline: 'Standard all-access conference pass with full-day keynotes, sessions, meals, swag & networking.',
+    isOpen: true,
+    variant: 'featured',
+    checkoutUrl: 'https://konfhub.com/aws-student-community-day-pune-2026',
     inclusions: [
       'Full-day access to the conference',
       'Breakfast and delicious lunch',
@@ -86,7 +88,7 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
     tagline: 'Tailored for software engineers, architects, and tech professionals joining Pune’s cloud builder community.',
     isOpen: false,
     variant: 'pro',
-    highlightedPerk: 'Reserved seating at Hall 1',
+    highlightedPerk: 'Reserved seating',
     inclusions: [
       'Full-day access to the conference',
       'Breakfast and delicious lunch',
@@ -117,6 +119,13 @@ export class PassTiersController {
   constructor(container: HTMLElement) {
     this.container = container;
     this.render();
+  }
+
+  private renderDefaultPricePillMarkup(): string {
+    return `
+      <span class="price-status">REGULAR ADMISSION // ₹399</span>
+      <span class="price-platform">[PHASE 02 NOW LIVE]</span>
+    `;
   }
 
   private render() {
@@ -153,8 +162,7 @@ export class PassTiersController {
                   <span class="ticket-subheading">All-Access In-Person Delegate Admission</span>
                 </div>
                 <div class="ticket-price-pill" id="ticket-price-pill">
-                  <span class="price-status">EARLY BIRD ADMISSION</span>
-                  <span class="price-platform">[PHASE 01 NOW LIVE]</span>
+                  ${this.renderDefaultPricePillMarkup()}
                 </div>
               </div>
 
@@ -310,13 +318,13 @@ export class PassTiersController {
         <!-- 3 Pass Tiers Comparison Grid (Below the Tearable Ticket) -->
         <div class="pass-tiers-section mono" id="pass-tiers-grid">
           <div class="tiers-section-header">
-            <span class="tiers-tag">[PASS TIERS // PHASE 01 EARLY BIRD OPEN]</span>
+            <span class="tiers-tag">[PASS TIERS // PHASE 02 REGULAR OPEN — ₹399]</span>
             <span class="tiers-note">WHERE BUILDERS MEET. IDEAS EVOLVE. FUTURES BEGIN.</span>
           </div>
 
           <div class="pass-tiers-grid">
-            ${PASS_TIERS_DATA.map(tier => `
-              <article class="pass-tier-card tier-${tier.variant} ${tier.isOpen ? 'is-live' : 'is-locked'}" id="${tier.id}">
+            ${PASS_TIERS_DATA.map(tier => {
+              const innerMarkup = `
                 <div class="tier-card-top">
                   <span class="tier-num">[${tier.number}]</span>
                   <span class="tier-status-badge ${tier.isOpen ? 'is-live' : ''}">${tier.badge}</span>
@@ -327,6 +335,34 @@ export class PassTiersController {
                 <div class="tier-price-block">
                   <span class="tier-price">${tier.price}</span>
                   <span class="tier-price-sub">${tier.priceSub}</span>
+                  ${tier.isSoldOut ? `
+                    <div class="tier-soldout-stamp" aria-hidden="true">
+                      <svg class="stamp-grain" viewBox="0 0 140 48" preserveAspectRatio="none" aria-hidden="true">
+                        <g fill="#FD0B03" opacity="0.22">
+                          <circle cx="14" cy="9" r="1.1" />
+                          <circle cx="38" cy="6" r="0.8" />
+                          <circle cx="67" cy="11" r="1.2" />
+                          <circle cx="96" cy="7" r="0.9" />
+                          <circle cx="124" cy="12" r="1.1" />
+                          <circle cx="22" cy="39" r="1.0" />
+                          <circle cx="51" cy="41" r="1.3" />
+                          <circle cx="84" cy="37" r="0.8" />
+                          <circle cx="112" cy="40" r="1.1" />
+                          <circle cx="129" cy="31" r="0.9" />
+                        </g>
+                        <g fill="#FFFFFF" opacity="0.45">
+                          <rect x="26" y="17" width="3" height="1.5" rx="0.5" />
+                          <rect x="58" y="25" width="4" height="1.2" rx="0.5" />
+                          <rect x="92" y="19" width="3" height="1.4" rx="0.5" />
+                          <rect x="116" y="28" width="2.5" height="1.3" rx="0.5" />
+                          <circle cx="43" cy="21" r="0.9" />
+                          <circle cx="76" cy="23" r="1.1" />
+                          <circle cx="105" cy="22" r="0.9" />
+                        </g>
+                      </svg>
+                      <span class="stamp-main">SOLD OUT</span>
+                    </div>
+                  ` : ''}
                 </div>
 
                 <p class="tier-tagline">${tier.tagline}</p>
@@ -351,15 +387,20 @@ export class PassTiersController {
                   ` : `
                     <button
                       type="button"
-                      class="btn-brutalist btn-secondary w-full tier-disabled-btn"
+                      class="btn-brutalist ${tier.isSoldOut ? 'tier-soldout-btn' : 'btn-secondary tier-disabled-btn'} w-full"
                       disabled
                       aria-disabled="true">
-                      OPENING SOON
+                      ${tier.isSoldOut ? 'SOLD OUT' : 'OPENING SOON'}
                     </button>
                   `}
                 </div>
-              </article>
-            `).join('')}
+              `;
+              return `
+                <article class="pass-tier-card tier-${tier.variant} ${tier.isOpen ? 'is-live' : tier.isSoldOut ? 'is-sold-out' : 'is-locked'}" id="${tier.id}">
+                  ${tier.isSoldOut ? `<div class="tier-card-shell">${innerMarkup}</div>` : innerMarkup}
+                </article>
+              `;
+            }).join('')}
           </div>
         </div>
       </div>
@@ -862,10 +903,7 @@ export class PassTiersController {
         stubStatus.textContent = 'READY';
       }
       if (pricePill) {
-        pricePill.innerHTML = `
-          <span class="price-status">EARLY BIRD ADMISSION</span>
-          <span class="price-platform">[PHASE 01 NOW LIVE]</span>
-        `;
+        pricePill.innerHTML = this.renderDefaultPricePillMarkup();
       }
       if (card) {
         card.classList.remove('is-rejoining', 'is-tearing', 'is-torn');
