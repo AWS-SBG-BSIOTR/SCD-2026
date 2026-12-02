@@ -1,5 +1,11 @@
 import { sound } from './audio';
 
+const ALLOWED_ROLES = new Set(['STUDENT ATTENDEE', 'KEYNOTE SPEAKER', 'IT PROFESSIONAL']);
+const ALLOWED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
+const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
+const MAX_IMAGE_DIMENSION = 8192;
+const MAX_IMAGE_PIXELS = 40_000_000;
+
 export interface PassConfig {
   name: string;
   college: string;
@@ -57,6 +63,43 @@ export class PassGeneratorController {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  private async hasValidImageSignature(file: File): Promise<boolean> {
+    try {
+      const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      const isPng =
+        bytes.length >= 4 &&
+        bytes[0] === 0x89 &&
+        bytes[1] === 0x50 &&
+        bytes[2] === 0x4e &&
+        bytes[3] === 0x47;
+      const isJpeg =
+        bytes.length >= 3 &&
+        bytes[0] === 0xff &&
+        bytes[1] === 0xd8 &&
+        bytes[2] === 0xff;
+      const isWebp =
+        bytes.length >= 12 &&
+        bytes[0] === 0x52 &&
+        bytes[1] === 0x49 &&
+        bytes[2] === 0x46 &&
+        bytes[3] === 0x46 &&
+        bytes[8] === 0x57 &&
+        bytes[9] === 0x45 &&
+        bytes[10] === 0x42 &&
+        bytes[11] === 0x50;
+      return isPng || isJpeg || isWebp;
+    } catch {
+      return false;
+    }
+  }
+
+  private getExportFilename(attendeeName: string): string {
+    const safeName = attendeeName
+      .replace(/[^A-Z0-9_-]+/g, '_')
+      .replace(/^_+|_+$/g, '') || 'STUDENT_BUILDER';
+    return `AWS-SCD-2026-PASS-${safeName}.png`;
   }
 
   private render() {
@@ -120,7 +163,7 @@ export class PassGeneratorController {
                   type="file"
                   id="inp-attendee-photo"
                   class="sr-only-file-input"
-                  accept="image/*" />
+                  accept="image/png,image/jpeg,image/webp" />
                 <div class="photo-upload-row">
                   <div class="photo-upload-thumb" id="form-photo-thumb" aria-hidden="true">
                     ${this.renderFormThumbMarkup()}
@@ -180,7 +223,7 @@ export class PassGeneratorController {
                     <span class="p-brand">AWS SCD BSIOTR 2026</span>
                   </div>
                   <div class="header-tier-tag">
-                    <span id="pass-tier-display" class="pass-tier-badge">${this.config.role}</span>
+                    <span id="pass-tier-display" class="pass-tier-badge">${this.escapeHtml(this.config.role)}</span>
                   </div>
                 </div>
 
@@ -205,7 +248,7 @@ export class PassGeneratorController {
                 <div class="pass-meta-grid">
                   <div class="meta-cell">
                     <span class="lbl">ASSIGNED ROLE:</span>
-                    <strong class="val" id="pass-role-display">${this.config.role}</strong>
+                    <strong class="val" id="pass-role-display">${this.escapeHtml(this.config.role)}</strong>
                   </div>
                   <div class="meta-cell">
                     <span class="lbl">ADMISSION STATUS:</span>
@@ -276,6 +319,20 @@ export class PassGeneratorController {
       const img = new Image();
       img.onload = () => {
         try {
+          const width = img.naturalWidth || img.width;
+          const height = img.naturalHeight || img.height;
+          if (
+            width <= 0 ||
+            height <= 0 ||
+            width > MAX_IMAGE_DIMENSION ||
+            height > MAX_IMAGE_DIMENSION ||
+            width * height > MAX_IMAGE_PIXELS
+          ) {
+            cleanupObjectUrl();
+            reject(new Error('Image dimensions exceed safe limit'));
+            return;
+          }
+
           const targetSize = 440;
           const canvas = document.createElement('canvas');
           canvas.width = targetSize;
@@ -288,9 +345,9 @@ export class PassGeneratorController {
           }
 
           // Center-crop cover fit into square badge portrait
-          const minSide = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
-          const sx = ((img.naturalWidth || img.width) - minSide) / 2;
-          const sy = Math.max(0, ((img.naturalHeight || img.height) - minSide) * 0.25);
+          const minSide = Math.min(width, height);
+          const sx = (width - minSide) / 2;
+          const sy = Math.max(0, (height - minSide) * 0.25);
 
           ctx.fillStyle = '#FFFFFF';
           ctx.fillRect(0, 0, targetSize, targetSize);
@@ -414,7 +471,7 @@ export class PassGeneratorController {
     const roleSel = this.container.querySelector<HTMLSelectElement>('#sel-attendee-role');
     if (roleSel) {
       roleSel.addEventListener('change', () => {
-        this.config.role = roleSel.value;
+        this.config.role = ALLOWED_ROLES.has(roleSel.value) ? roleSel.value : 'STUDENT ATTENDEE';
         sound.playClick(650, 0.03);
         this.updatePassDisplay();
         this.triggerRoleNudge?.();
@@ -435,19 +492,27 @@ export class PassGeneratorController {
     }
 
     if (photoInp) {
-      photoInp.addEventListener('change', () => {
+      photoInp.addEventListener('change', async () => {
         const file = photoInp.files?.[0];
         if (!file) return;
         const seq = ++this.photoUploadSeq;
-        if (!file.type.startsWith('image/')) {
+        if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
           this.revokeActiveObjectUrl();
           if (statusLbl) statusLbl.textContent = 'PLEASE SELECT A VALID IMAGE FILE (PNG/JPG/WEBP)';
           photoInp.value = '';
           return;
         }
-        if (file.size > 12 * 1024 * 1024) {
+        if (file.size > MAX_IMAGE_BYTES) {
           this.revokeActiveObjectUrl();
           if (statusLbl) statusLbl.textContent = 'IMAGE TOO LARGE (MAX 12 MB)';
+          photoInp.value = '';
+          return;
+        }
+        const validSignature = await this.hasValidImageSignature(file);
+        if (seq !== this.photoUploadSeq) return;
+        if (!validSignature) {
+          this.revokeActiveObjectUrl();
+          if (statusLbl) statusLbl.textContent = 'INVALID OR CORRUPTED IMAGE FILE (PNG/JPG/WEBP ONLY)';
           photoInp.value = '';
           return;
         }
@@ -1181,7 +1246,7 @@ export class PassGeneratorController {
 
     const attendeeName = (this.config.name || 'STUDENT BUILDER').toUpperCase();
     const link = document.createElement('a');
-    link.download = `AWS-SCD-2026-PASS-${attendeeName.replace(/\s+/g, '_')}.png`;
+    link.download = this.getExportFilename(attendeeName);
     link.href = canvas.toDataURL('image/png');
     link.click();
     this.showToast(`[SUCCESS] BADGE PNG DOWNLOADED FOR ${attendeeName}.`);
@@ -1193,7 +1258,7 @@ export class PassGeneratorController {
     if (!canvas) return;
 
     const attendeeName = (this.config.name || 'STUDENT BUILDER').toUpperCase();
-    const filename = `AWS-SCD-2026-PASS-${attendeeName.replace(/\s+/g, '_')}.png`;
+    const filename = this.getExportFilename(attendeeName);
     const shareText = `Excited to attend AWS Student Community Day Pune 2026 on 27 Dec at Seasons 24, Wagholi! #AWSSCD2026 #AWSSBG #Pune`;
 
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));

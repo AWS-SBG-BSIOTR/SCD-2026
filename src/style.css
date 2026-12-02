@@ -25,7 +25,7 @@
   --color-aws-orange: #FF9900;
 
   --font-display: 'Roboto Flex', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;
+  --font-serif: Georgia, serif;
   --font-mono: 'Space Mono', 'Recursive', monospace;
   --font-body: 'Roboto Flex', -apple-system, sans-serif;
 
@@ -210,16 +210,34 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
   background-color: var(--color-cream-light);
   border: 1px solid var(--color-black);
   color: var(--color-black);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 8px 11px;
   cursor: pointer;
-  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sound-toggle-btn .sound-icon {
+  display: block;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.sound-toggle-btn .sound-icon-on {
+  display: none;
+}
+
+.sound-toggle-btn.is-active .sound-icon-off {
+  display: none;
+}
+
+.sound-toggle-btn.is-active .sound-icon-on {
+  display: block;
 }
 
 .sound-toggle-btn:hover {
@@ -228,8 +246,13 @@ footer {
 }
 
 .sound-toggle-btn.is-active {
-  background-color: var(--color-vermilion);
+  background-color: var(--color-black);
   border-color: var(--color-black);
+  color: #FFFFFF;
+}
+
+.sound-toggle-btn.is-active:hover {
+  background-color: #262523;
   color: #FFFFFF;
 }
 
@@ -320,6 +343,8 @@ footer {
   background-color: var(--color-black);
   color: var(--color-cream);
   border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .header-nav {
@@ -335,6 +360,8 @@ footer {
   text-decoration: none;
   padding: 6px 0;
   position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.15s ease;
 }
 
@@ -360,26 +387,43 @@ footer {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
+.btn-header-sponsor,
 .btn-trial-action {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  height: 34px;
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  padding: 8px 16px;
+  padding: 0 12px;
   background-color: var(--color-cream-light);
   border: 1px solid var(--color-black);
   color: var(--color-black);
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
+.btn-header-sponsor:hover,
 .btn-trial-action:hover {
   background-color: var(--color-black);
   color: var(--color-cream);
+}
+
+.btn-header-sponsor {
+  background-color: var(--color-vermilion);
+  color: #FFFFFF;
+}
+
+.btn-header-sponsor:hover {
+  background-color: #E00A02;
+  color: #FFFFFF;
 }
 
 .btn-menu-drawer-toggle {
@@ -517,6 +561,14 @@ footer {
   margin-bottom: 14px;
   line-height: 1.6;
   color: var(--color-brown);
+}
+
+.drawer-sponsor-cta {
+  margin-bottom: 12px;
+  font-size: 0.76rem;
+  padding: 10px 14px;
+  text-align: center;
+  justify-content: center;
 }
 
 .drawer-socials-grid {
@@ -1596,11 +1648,12 @@ footer {
 }
 
 .speaker-topic-placeholder {
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
   color: var(--color-brown);
-  line-height: 1.45;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
   margin: 0 0 14px 0;
 }
 
@@ -1890,16 +1943,14 @@ footer {
   pointer-events: none;
   z-index: 3;
   opacity: 0;
-  background: linear-gradient(
-    118deg,
-    rgba(255, 255, 255, 0) 20%,
-    rgba(1, 1, 1, 0.045) 33%,
-    rgba(220, 212, 194, 0.48) 44%,
-    rgba(255, 255, 255, 0.82) 50%,
-    rgba(253, 11, 3, 0.075) 55%,
-    rgba(220, 212, 194, 0.32) 63%,
-    rgba(255, 255, 255, 0) 76%
-  );
+  background: linear-gradient(118deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(1, 1, 1, 0.045) 33%,
+      rgba(220, 212, 194, 0.48) 44%,
+      rgba(255, 255, 255, 0.82) 50%,
+      rgba(253, 11, 3, 0.075) 55%,
+      rgba(220, 212, 194, 0.32) 63%,
+      rgba(255, 255, 255, 0) 76%);
   transform: translate3d(0%, 0%, 0);
   will-change: transform, opacity;
 }
@@ -1914,6 +1965,7 @@ footer {
     color: #FFFFFF;
     transform: scale(1.06);
   }
+
   100% {
     background-color: var(--color-black);
     color: var(--color-cream);
@@ -2212,6 +2264,40 @@ footer {
   margin-top: auto;
 }
 
+/* Sponsors Partnership Callout Strip */
+.sponsors-cta-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 32px;
+  padding: 22px 24px;
+  border: 2px dashed var(--color-black);
+  background-color: var(--color-cream);
+  flex-wrap: wrap;
+}
+
+.cta-strip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.cta-strip-title {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--color-black);
+}
+
+.cta-strip-sub {
+  font-size: 0.78rem;
+  color: #55504a;
+}
+
 /* FAQ Terminal Block */
 .faq-terminal-block {
   background-color: #FFFFFF;
@@ -2350,10 +2436,12 @@ footer {
 }
 
 .a-text {
-  font-family: var(--font-body);
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: var(--color-black);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.68;
+  letter-spacing: -0.015em;
+  color: var(--color-brown);
+  overflow-wrap: anywhere;
 }
 
 .faq-terminal-footer {
@@ -2578,9 +2666,13 @@ footer {
 /* ==========================================================================
    RESPONSIVE DESIGN BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1380px) {
+@media (max-width: 1480px) {
   .header-inner {
     padding: 0 16px;
+  }
+
+  .header-brand-block {
+    gap: 10px;
   }
 
   .header-nav {
@@ -2588,7 +2680,40 @@ footer {
   }
 
   .header-nav .nav-link {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .header-brand-block {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    font-size: 1.05rem;
+  }
+
+  .brand-badge {
+    padding: 3px 6px;
+    font-size: 0.62rem;
+  }
+
+  .header-nav {
+    gap: 9px;
+  }
+
+  .header-nav .nav-link {
+    font-size: 0.7rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .btn-header-sponsor,
+  .btn-trial-action {
+    padding: 0 10px;
+    font-size: 0.71rem;
   }
 }
 
@@ -2613,6 +2738,26 @@ footer {
 }
 
 @media (max-width: 768px) {
+  .brand-badge {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .sound-toggle-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .btn-header-sponsor,
+  .btn-trial-action {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 0.71rem;
+  }
+
   .hero-section {
     min-height: auto;
     padding: 28px 20px 40px 20px;
@@ -3416,7 +3561,9 @@ footer {
 }
 
 @keyframes tearPillBob {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateX(-50%) translateY(0);
   }
 
@@ -3426,7 +3573,9 @@ footer {
 }
 
 @keyframes tearDotPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -4024,9 +4173,10 @@ footer {
 }
 
 .tier-tagline {
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  line-height: 1.5;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
   color: var(--color-brown);
   margin-bottom: 18px;
 }
@@ -4473,6 +4623,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .radar-reticle-ring,
   .map-hud-bar .hud-blip-dot {
     animation: none !important;
@@ -4665,13 +4816,32 @@ footer {
   .drawer-panel {
     width: 100vw;
     height: 100dvh;
+    overflow-y: auto;
     padding: 20px 18px max(24px, env(safe-area-inset-bottom));
   }
 
+  .drawer-links-list {
+    gap: 6px;
+    padding: 14px 0;
+    min-height: 180px;
+  }
+
   .drawer-nav-item {
-    min-height: 48px;
+    min-height: 44px;
     align-items: center;
-    padding: 10px 0;
+    padding: 8px 0;
+    font-size: 0.92rem;
+  }
+
+  .drawer-footer {
+    padding-top: 14px;
+    flex-shrink: 0;
+  }
+
+  .drawer-sponsor-cta,
+  .drawer-sound-btn,
+  .drawer-social-btn {
+    min-height: 44px;
   }
 
   /* Site Header on Mobile */
@@ -4692,6 +4862,7 @@ footer {
   }
 
   .header-actions .btn-trial-action,
+  .header-actions .btn-header-sponsor,
   .header-actions .sound-toggle-btn {
     display: none;
     /* Drawer & Hero provide direct triggers on small phones */
@@ -4979,7 +5150,7 @@ footer {
   }
 
   .speakers-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 12px;
     margin-bottom: 24px;
   }
@@ -5047,11 +5218,18 @@ footer {
     word-break: break-word;
   }
 
+  .speaker-topic-placeholder {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    margin: 0 0 10px 0;
+    overflow-wrap: break-word;
+  }
+
   .speaker-meta-strip {
     font-size: 0.62rem;
     gap: 5px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin-bottom: 0;
   }
 
   /* Section 03: Master Schedule & Timeline */
@@ -5083,9 +5261,28 @@ footer {
     font-size: 0.9rem;
   }
 
+  .drawer-abstract {
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
   /* Section 04: Official KonfHub Ticket & Stub Mobile Compression */
   .passes-section {
     padding: 40px 14px;
+  }
+
+  .pass-tier-card {
+    padding: 18px 16px;
+    box-shadow: 4px 4px 0px var(--color-black);
+  }
+
+  .tier-tagline {
+    font-size: 0.74rem;
+    line-height: 1.5;
+  }
+
+  .tier-inclusions-list {
+    font-size: 0.72rem;
   }
 
   .ticket-stub-card {
@@ -5588,6 +5785,22 @@ footer {
     font-size: 0.64rem;
   }
 
+  .sponsors-cta-strip {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 14px;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .sponsors-cta-strip .btn-brutalist {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 16px;
+    text-align: center;
+    justify-content: center;
+  }
+
 
 
   .faq-question-btn {
@@ -5606,7 +5819,20 @@ footer {
 
   .faq-answer-drawer {
     padding: 12px 14px;
-    font-size: 0.82rem;
+  }
+
+  .a-left {
+    gap: 8px;
+  }
+
+  .a-prefix {
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .a-text {
+    font-size: 0.76rem;
+    line-height: 1.62;
   }
 
 
@@ -5623,6 +5849,15 @@ footer {
 
   .footer-col.col-actions {
     grid-column: auto;
+  }
+
+  .footer-coords-box {
+    overflow-wrap: anywhere;
+  }
+
+  .footer-actions-stack .btn-brutalist {
+    min-height: 46px;
+    padding: 12px 16px;
   }
 
   .footer-quick-links-grid {

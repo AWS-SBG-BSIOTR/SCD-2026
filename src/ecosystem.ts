@@ -43,7 +43,7 @@ export const FAQ_LIST: FAQEntry[] = [
     id: 'faq-1',
     category: 'REGISTRATION',
     question: 'Does a Meetup RSVP guarantee admission at the gate?',
-    answer: 'No. A Meetup RSVP alone does not guarantee entry. You must complete official ticket registration at <a href="https://konfhub.com/aws-student-community-day-pune-2026" target="_blank" rel="noopener noreferrer" class="faq-contact-email"><strong>konfhub.com/aws-student-community-day-pune-2026</strong></a> and bring your confirmed ticket along with a valid college ID or government-issued ID card. Check-in opens at 8:00 AM IST.'
+    answer: 'No. A Meetup RSVP alone does not guarantee entry. You must complete official ticket registration at <a href="https://konfhub.com/aws-student-community-day-pune-2026" target="_blank" rel="noopener noreferrer" class="faq-contact-email"><strong>konfhub.com/aws-student-community-day-pune-2026</strong></a> and bring your confirmed ticket along with a valid college ID or government-issued ID card. Check-in opens at 8:00 AM IST. However, RSVPing on our <a href="https://www.meetup.com/aws-sbg-at-jspm-bsiotr-pune" target="_blank" rel="noopener noreferrer" class="faq-contact-email"><strong>AWS SBG Meetup page</strong></a> is required to receive the official Credly badge.'
   },
   {
     id: 'faq-2',
@@ -66,8 +66,8 @@ export const FAQ_LIST: FAQEntry[] = [
   {
     id: 'faq-5',
     category: 'GENERAL',
-    question: 'Will attendees receive certificates of participation?',
-    answer: 'Yes! All attendees who check in at the venue and complete the post-event feedback survey will receive a digitally verifiable AWS Community Day Pune certificate of participation for LinkedIn and portfolios.'
+    question: 'Will attendees receive certificates and Credly badges?',
+    answer: 'Yes! All attendees who check in at the venue and complete the post-event feedback survey will receive a digitally verifiable AWS Community Day Pune certificate of participation for LinkedIn and portfolios. The official Credly badge is awarded exclusively to verified attendees who also RSVP on our <a href="https://www.meetup.com/aws-sbg-at-jspm-bsiotr-pune" target="_blank" rel="noopener noreferrer" class="faq-contact-email"><strong>AWS SBG Meetup page</strong></a>.'
   },
   {
     id: 'faq-6',
@@ -198,6 +198,17 @@ export class EcosystemController {
               `).join('')}
             </div>
           </div>
+
+          <!-- Partnership Callout Strip -->
+          <div class="sponsors-cta-strip mono">
+            <div class="cta-strip-text">
+              <span class="cta-strip-title">INTERESTED IN SUPPORTING AWS SCD PUNE 2026?</span>
+              <span class="cta-strip-sub">Download our official sponsorship deck or reach out directly to our team.</span>
+            </div>
+            <a href="./assets/sponsorship-deck.pdf" download="AWS-SCD-Pune-2026-Sponsorship-Deck.pdf" class="btn-brutalist btn-accent" id="btn-ecosystem-sponsor">
+              SPONSOR US ->
+            </a>
+          </div>
         </div>
 
         <!-- 2. FAQ TERMINAL ACCORDION -->
@@ -277,6 +288,17 @@ export class EcosystemController {
         { signal }
       );
     });
+
+    const sponsorCtaBtn = this.container.querySelector<HTMLAnchorElement>('#btn-ecosystem-sponsor');
+    if (sponsorCtaBtn) {
+      sponsorCtaBtn.addEventListener(
+        'click',
+        () => {
+          sound.playClick(800, 0.04);
+        },
+        { signal }
+      );
+    }
 
     // Delegated accordion toggle (updates DOM in-place without wiping Sponsors/DOM)
     const accordionContainer = this.container.querySelector<HTMLElement>('.faq-accordion-container');

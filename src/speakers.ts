@@ -84,7 +84,7 @@ export class SpeakersController {
                   alt="${s.title} — Topic Releasing Soon"
                   class="speaker-photo-img"
                   loading="lazy"
-                  onerror="this.onerror=null; this.src='./assets/avatars/${s.id.replace('spk-', 'drop-')}.svg';"
+                  data-fallback="./assets/avatars/${s.id.replace('spk-', 'drop-')}.svg"
                 />
               </div>
 
@@ -103,5 +103,14 @@ export class SpeakersController {
         </div>
       </div>
     `;
+
+    this.container.querySelectorAll<HTMLImageElement>('img[data-fallback]').forEach((img) => {
+      img.addEventListener('error', () => {
+        const fallback = img.dataset.fallback;
+        if (fallback && img.getAttribute('src') !== fallback) {
+          img.src = fallback;
+        }
+      }, { once: true });
+    });
   }
 }

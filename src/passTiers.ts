@@ -54,7 +54,7 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
       'Full-day access to the conference',
       'Breakfast and delicious lunch',
       'Exclusive event swags and AWS goodies',
-      'Credly badge for participants',
+      'Credly badge (Meetup RSVP required)',
       'Networking with industry professionals, speakers & developers'
     ]
   },
@@ -72,7 +72,7 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
       'Full-day access to the conference',
       'Breakfast and delicious lunch',
       'Exclusive event swags and AWS goodies',
-      'Credly badge for participants',
+      'Credly badge (Meetup RSVP required)',
       'Networking with industry professionals, speakers & developers'
     ]
   },
@@ -91,7 +91,7 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
       'Full-day access to the conference',
       'Breakfast and delicious lunch',
       'Exclusive event swags and AWS goodies',
-      'Credly badge for participants',
+      'Credly badge (Meetup RSVP required)',
       'Networking with industry professionals, speakers & developers'
     ]
   }

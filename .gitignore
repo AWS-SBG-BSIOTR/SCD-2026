@@ -18,3 +18,13 @@ yarn-error.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Environment & local overrides
+.env
+.env.*
+!.env.example
+*.local
+
+# Python cache
+__pycache__/
+*.py[cod]

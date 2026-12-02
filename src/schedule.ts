@@ -79,8 +79,8 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     title: 'Swag Kit Distribution & Event Wrap-up',
     stage: 'Seasons 24 Exit & Distribution Counters',
     track: 'COMMUNITY',
-    abstract: 'Exclusive event swag and AWS goodies distribution at designated exit counters (first-come, first-served subject to availability), along with Credly badge & digital certificate instructions.',
-    highlights: ['AWS Swags & Event Goodies (FCFS)', 'Credly Badge & Certificate Guidance', 'Final Community Networking']
+    abstract: 'Exclusive event swag and AWS goodies distribution at designated exit counters (first-come, first-served subject to availability), along with Credly badge (Meetup RSVP required) & digital certificate instructions.',
+    highlights: ['AWS Swags & Event Goodies (FCFS)', 'Credly Badge (Meetup RSVP Only) & Certificate Guidance', 'Final Community Networking']
   }
 ];
 
@@ -172,11 +172,11 @@ export class ScheduleController {
 
           <div class="flightboard-body">
             ${sessions.map((item) => {
-              const isExpanded = this.expandedIds.has(item.id);
-              const startMins = this.parseTimeToMinutes(item.timeStart);
-              const endMins = this.parseTimeToMinutes(item.timeEnd);
-              const isLiveNow = isEventDay && startMins >= 0 && nowMinutes >= startMins && nowMinutes < endMins;
-              return `
+      const isExpanded = this.expandedIds.has(item.id);
+      const startMins = this.parseTimeToMinutes(item.timeStart);
+      const endMins = this.parseTimeToMinutes(item.timeEnd);
+      const isLiveNow = isEventDay && startMins >= 0 && nowMinutes >= startMins && nowMinutes < endMins;
+      return `
                 <article class="flightboard-row ${item.isPending ? 'is-pending-row' : ''} ${isExpanded ? 'is-expanded' : ''} ${isLiveNow ? 'is-live-now' : ''}" id="${item.id}" data-slot-id="${item.id}">
                   <div class="fb-row-main" role="button" tabindex="0" aria-expanded="${isExpanded}" title="Click to view details">
                     <div class="fb-col-time">
@@ -214,7 +214,7 @@ export class ScheduleController {
                   </div>
                 </article>
               `;
-            }).join('')}
+    }).join('')}
           </div>
         </div>
       </div>

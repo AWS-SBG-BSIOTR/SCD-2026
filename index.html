@@ -18,15 +18,17 @@
   <meta name="twitter:title" content="AWS Student Community Day 2026 // Pune Builders Edition" />
   <meta name="twitter:description" content="Student builders at Seasons 24, Wagholi, Pune on 27 December 2026." />
 
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
   <!-- Favicon (AWS SBG Logo) -->
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./favicon.png" />
 
-  <!-- Google Fonts: Roboto Flex (KS Elastik), Fraunces (KS Morrow), Recursive (KS Relay), Space Mono -->
+  <!-- Google Fonts: Roboto Flex, Space Mono, Recursive -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Roboto+Flex:opsz,slnt,wdth,wght,GRAD@8..144,-10..0,25..151,100..1000,-200..150&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..1000,0..1,0..1,0..1&family=Roboto+Flex:opsz,slnt,wdth,wght,GRAD@8..144,-10..0,25..151,100..1000,-200..150&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="/src/style.css" />
@@ -59,10 +61,25 @@
 
       <!-- Action Buttons -->
       <div class="header-actions">
-        <button type="button" class="sound-toggle-btn mono" id="sound-toggle-btn" aria-pressed="false"
-          aria-label="Toggle UI Sound Effects">
-          [SFX: OFF]
+        <button type="button" class="sound-toggle-btn" id="sound-toggle-btn" aria-pressed="false"
+          aria-label="Toggle UI Sound Effects (Muted)" title="SFX: OFF (Click to unmute)">
+          <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
         </button>
+        <a href="./assets/sponsorship-deck.pdf" download="AWS-SCD-Pune-2026-Sponsorship-Deck.pdf"
+          class="btn-header-sponsor mono" id="header-sponsor-trigger">
+          SPONSOR US ->
+        </a>
         <a href="https://konfhub.com/aws-student-community-day-pune-2026" target="_blank" rel="noopener noreferrer"
           class="btn-trial-action mono" id="header-trial-trigger">
           REGISTER NOW ->
@@ -127,6 +144,10 @@
           <div>HOURS: 08:00 AM – 05:00 PM IST</div>
           <div>VENUE: SEASONS 24, WAGHOLI, PUNE</div>
         </div>
+        <a href="./assets/sponsorship-deck.pdf" download="AWS-SCD-Pune-2026-Sponsorship-Deck.pdf"
+          class="btn-brutalist btn-secondary w-full drawer-sponsor-cta" id="btn-drawer-sponsor">
+          SPONSOR US ->
+        </a>
         <button type="button" class="drawer-sound-btn mono" id="drawer-sound-toggle-btn" aria-pressed="false"
           aria-label="Toggle UI Sound Effects">
           <span>SOUND FX</span>
@@ -187,7 +208,7 @@
             AGENDA // <span class="text-vermilion">Our roadmap for student builders.</span>
           </p>
           <p class="scd-hero-subline mono">
-            Architecture keynotes, technical sessions, and a community panel with serverless and generative AI insights.
+            Architecture keynotes and technical sessions plus a community panel with serverless and generative AI insights.
             Engineered for student builders scaling from localhost to global cloud intelligence on 27 December 2026.
           </p>
           <div class="hero-ctas">
@@ -338,6 +359,10 @@
           <a href="https://konfhub.com/aws-student-community-day-pune-2026" target="_blank" rel="noopener noreferrer"
             class="btn-brutalist btn-accent w-full" id="btn-footer-register">
             REGISTER NOW ->
+          </a>
+          <a href="./assets/sponsorship-deck.pdf" download="AWS-SCD-Pune-2026-Sponsorship-Deck.pdf"
+            class="btn-brutalist btn-secondary w-full" id="btn-footer-sponsor">
+            SPONSOR US ->
           </a>
           <button type="button" class="btn-brutalist btn-secondary w-full" id="btn-back-to-top">
             [^] RETURN TO TOP

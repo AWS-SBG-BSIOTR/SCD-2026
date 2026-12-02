@@ -39,7 +39,7 @@ export const WHY_ATTEND_DATA: WhyAttendCard[] = [
   {
     index: '[02 // CREDLY BADGE]',
     title: 'Official Credly Badge',
-    desc: 'Earn a verifiable digital Credly badge recognizing your participation at AWS Student Community Day Pune 2026.'
+    desc: 'Earn a verifiable digital Credly badge for AWS Student Community Day Pune 2026 — awarded to verified attendees who RSVP on Meetup.'
   },
   {
     index: '[03 // CERTIFICATION]',

@@ -36,9 +36,16 @@ const initApp = () => {
   const syncSoundUI = () => {
     const enabled = sound.isEnabled();
     if (soundToggleBtn) {
-      soundToggleBtn.textContent = enabled ? '[SFX: ON]' : '[SFX: OFF]';
       soundToggleBtn.classList.toggle('is-active', enabled);
       soundToggleBtn.setAttribute('aria-pressed', String(enabled));
+      soundToggleBtn.setAttribute(
+        'aria-label',
+        enabled ? 'Toggle UI Sound Effects (On)' : 'Toggle UI Sound Effects (Muted)'
+      );
+      soundToggleBtn.setAttribute(
+        'title',
+        enabled ? 'SFX: ON (Click to mute)' : 'SFX: OFF (Click to unmute)'
+      );
     }
     if (drawerSoundBtn) {
       drawerSoundBtn.classList.toggle('is-active', enabled);
@@ -269,7 +276,7 @@ const initApp = () => {
     );
   }
 
-  document.querySelectorAll('.footer-social-icon-btn, #btn-footer-register').forEach(el => {
+  document.querySelectorAll('.footer-social-icon-btn, #header-sponsor-trigger, #btn-footer-register, #btn-footer-sponsor, #btn-drawer-sponsor').forEach(el => {
     el.addEventListener(
       'click',
       () => {
