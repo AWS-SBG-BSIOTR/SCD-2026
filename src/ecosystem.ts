@@ -205,7 +205,7 @@ export class EcosystemController {
               <span class="cta-strip-title">INTERESTED IN SUPPORTING AWS SCD PUNE 2026?</span>
               <span class="cta-strip-sub">Download our official sponsorship deck or reach out directly to our team.</span>
             </div>
-            <a href="./assets/sponsorship-deck.pdf" download="AWS-SCD-Pune-2026-Sponsorship-Brochure.pdf" class="btn-brutalist btn-accent" id="btn-ecosystem-sponsor">
+            <a href="./assets/sponsorship-deck.pdf" download="AWS Student Community Day Pune 2026 Sponsorship Brochure.pdf" class="btn-brutalist btn-accent" id="btn-ecosystem-sponsor">
               SPONSOR US ->
             </a>
           </div>
