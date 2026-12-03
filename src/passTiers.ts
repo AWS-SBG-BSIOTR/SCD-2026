@@ -35,7 +35,7 @@ export const OFFICIAL_PASS: SinglePassDetails = {
   date: '27 DECEMBER 2026',
   hours: '08:00 AM – 05:00 PM IST',
   venue: 'SEASONS 24, WAGHOLI, PUNE',
-  access: 'ALL STUDENT BUILDERS',
+  access: 'STUDENT BUILDERS & PROFESSIONALS',
   konfhubUrl: 'https://konfhub.com/aws-student-community-day-pune-2026'
 };
 
@@ -82,12 +82,13 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
     id: 'tier-professional',
     number: '03',
     name: 'PROFESSIONAL PASS',
-    badge: 'PRIORITY TIER // UNLOCKS NEXT',
-    price: '₹ X99',
+    badge: 'ACTIVE NOW // PRIORITY TIER',
+    price: '₹499',
     priceSub: 'WORKING ENGINEERS & LEADERS',
     tagline: 'Tailored for software engineers, architects, and tech professionals joining Pune’s cloud builder community.',
-    isOpen: false,
+    isOpen: true,
     variant: 'pro',
+    checkoutUrl: 'https://konfhub.com/aws-student-community-day-pune-2026',
     highlightedPerk: 'Reserved seating',
     inclusions: [
       'Full-day access to the conference',
@@ -126,8 +127,8 @@ export class PassTiersController {
 
   private renderDefaultPricePillMarkup(): string {
     return `
-      <span class="price-status">REGULAR ADMISSION // ₹399</span>
-      <span class="price-platform">[PHASE 02 NOW LIVE]</span>
+      <span class="price-status">REGULAR ₹399 · PRO ₹499</span>
+      <span class="price-platform">[BOTH TIERS NOW LIVE]</span>
     `;
   }
 
@@ -321,7 +322,7 @@ export class PassTiersController {
         <!-- 3 Pass Tiers Comparison Grid (Below the Tearable Ticket) -->
         <div class="pass-tiers-section mono" id="pass-tiers-grid">
           <div class="tiers-section-header">
-            <span class="tiers-tag">[PASS TIERS // PHASE 02 REGULAR OPEN — ₹399]</span>
+            <span class="tiers-tag">[PASS TIERS // REGULAR ₹399 &amp; PROFESSIONAL ₹499 OPEN]</span>
             <span class="tiers-note">WHERE BUILDERS MEET. IDEAS EVOLVE. FUTURES BEGIN.</span>
           </div>
 

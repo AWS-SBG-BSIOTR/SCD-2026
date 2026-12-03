@@ -3,7 +3,7 @@ import { sound } from './audio';
 export interface SponsorPartnerItem {
   id: string;
   name: string;
-  category: 'SPONSOR' | 'COMMUNITY_PARTNER';
+  category: 'SPONSOR';
   tier: string;
   logoUrl: string;
   websiteUrl: string;
@@ -24,17 +24,6 @@ export const OFFICIAL_SPONSORS: SponsorPartnerItem[] = [
     tier: 'TITLE SPONSOR',
     logoUrl: './logos/aws-full.svg',
     websiteUrl: 'https://aws.amazon.com/'
-  }
-];
-
-export const COMMUNITY_PARTNERS: SponsorPartnerItem[] = [
-  {
-    id: 'cp-awsug',
-    name: 'AWS User Group Pune',
-    category: 'COMMUNITY_PARTNER',
-    tier: 'COMMUNITY PARTNER',
-    logoUrl: './logos/aws-ug-pune.png',
-    websiteUrl: 'https://www.awsugpune.in/'
   }
 ];
 
@@ -140,13 +129,13 @@ export class EcosystemController {
       <div class="ecosystem-section-wrapper">
         <div class="section-meta-header">
           <span class="section-tag mono">[AWS SCD 2026] // ECOSYSTEM & PROTOCOLS</span>
-          <h2 class="section-headline">Partners, Sponsors & Field Protocols.</h2>
+          <h2 class="section-headline">Sponsors & Field Protocols.</h2>
           <p class="section-sub">
-            Supported by premier cloud technology leaders and academic partners for AWS Student Community Day 2026.
+            Supported by premier cloud technology leaders for AWS Student Community Day 2026.
           </p>
         </div>
 
-        <!-- 1. SPONSORS & COMMUNITY PARTNERS SHOWCASE -->
+        <!-- 1. SPONSORS SHOWCASE -->
         <div class="sponsors-showcase-block mono">
           <!-- Tier A: Official Sponsors -->
           <div class="sponsors-subgroup">
@@ -162,33 +151,6 @@ export class EcosystemController {
                   target="_blank" 
                   rel="noopener noreferrer" 
                   class="sponsor-logo-card tier-${item.tier.toLowerCase().replace(/[^a-z]/g, '')}" 
-                  title="${item.name}">
-                  <div class="logo-frame">
-                    <img src="${item.logoUrl}" alt="${item.name}" class="sponsor-logo-img logo-${item.id}" loading="lazy" />
-                  </div>
-                  <span class="logo-brand-label mono">${item.name}</span>
-                </a>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Divider Between Sponsors & Community Partners -->
-          <div class="sponsors-tier-divider"></div>
-
-          <!-- Tier B: Community Partners -->
-          <div class="sponsors-subgroup">
-            <div class="block-header">
-              <span class="header-tag">COMMUNITY PARTNERS</span>
-              <span class="header-meta">ECOSYSTEM · COMMUNITY</span>
-            </div>
-
-            <div class="sponsors-logo-grid community-grid-tier">
-              ${COMMUNITY_PARTNERS.map(item => `
-                <a 
-                  href="${item.websiteUrl}" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="sponsor-logo-card tier-communitypartner" 
                   title="${item.name}">
                   <div class="logo-frame">
                     <img src="${item.logoUrl}" alt="${item.name}" class="sponsor-logo-img logo-${item.id}" loading="lazy" />

@@ -2194,13 +2194,6 @@ footer {
   width: 100%;
 }
 
-.sponsors-tier-divider {
-  width: 100%;
-  height: 0;
-  border-top: 2px dashed rgba(1, 1, 1, 0.22);
-  margin: 32px 0 28px 0;
-}
-
 .sponsors-logo-grid {
   display: grid;
   gap: 16px;
@@ -2208,10 +2201,6 @@ footer {
 }
 
 .sponsors-grid-tier {
-  grid-template-columns: minmax(0, 420px);
-}
-
-.community-grid-tier {
   grid-template-columns: minmax(0, 420px);
 }
 
@@ -2239,11 +2228,6 @@ footer {
 .sponsor-logo-card.tier-titlesponsor {
   border-color: var(--color-vermilion);
   background-color: #FFFDF9;
-}
-
-.sponsor-logo-card.tier-communitypartner {
-  border-color: var(--color-black);
-  background-color: #FAFAFA;
 }
 
 .logo-frame {
@@ -4154,6 +4138,10 @@ footer {
   box-shadow: 6px 6px 0px rgba(1, 1, 1, 0.35);
 }
 
+.pass-tier-card.tier-pro.is-live {
+  border-top: 6px solid var(--color-vermilion);
+}
+
 .tier-card-top {
   display: flex;
   justify-content: space-between;
@@ -4196,6 +4184,12 @@ footer {
   background-color: #1A1A1A;
   color: var(--color-cream);
   border-color: rgba(220, 212, 194, 0.35);
+}
+
+.pass-tier-card.tier-pro .tier-status-badge.is-live {
+  background-color: var(--color-vermilion);
+  color: #FFFFFF;
+  border-color: var(--color-vermilion);
 }
 
 .tier-title {
@@ -4462,6 +4456,15 @@ footer {
   box-shadow: none !important;
   background-color: var(--color-cream-dark);
   color: rgba(1, 1, 1, 0.56);
+}
+
+.pass-tier-card.tier-pro .tier-register-btn {
+  border-color: var(--color-vermilion);
+  box-shadow: 4px 4px 0px rgba(220, 212, 194, 0.24);
+}
+
+.pass-tier-card.tier-pro .tier-register-btn:hover {
+  box-shadow: 6px 6px 0px rgba(220, 212, 194, 0.32);
 }
 
 .pass-tier-card.tier-pro .tier-disabled-btn {
@@ -5998,18 +6001,13 @@ footer {
     padding: 18px 14px;
   }
 
-  .sponsors-grid-tier,
-  .community-grid-tier {
+  .sponsors-grid-tier {
     grid-template-columns: 1fr !important;
     gap: 10px;
   }
 
   .sponsors-grid-tier .tier-titlesponsor {
     grid-column: auto;
-  }
-
-  .sponsors-tier-divider {
-    margin: 22px 0 16px 0;
   }
 
   .sponsor-logo-card {
