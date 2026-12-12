@@ -2,19 +2,29 @@ export interface SpeakerSession {
   id: string;
   badge: string;
   title: string;
+  role?: string;
+  topicTitle?: string;
   topicNote: string;
+  track?: string;
   meta: string;
   photoUrl: string;
+  linkedinUrl?: string;
+  isRevealed?: boolean;
 }
 
 export const SESSIONS_DATA: SpeakerSession[] = [
   {
     id: 'spk-01',
-    badge: 'LINEUP DROP 01',
-    title: 'SPEAKER 01',
-    topicNote: 'Topic & Session Details Releasing Soon',
-    meta: 'HALL 1 // LINEUP REVEAL UNDERWAY',
-    photoUrl: './assets/avatars/drop-01.svg?v=3'
+    badge: 'SPEAKER 01 // CONFIRMED',
+    title: 'Gangadhar Ure',
+    role: 'DevSecOps Lead @ Wolters Kluwer // Founder, CloudAdhar',
+    topicTitle: 'Cloud Architecture and Infrastructure',
+    topicNote: 'Cloud Architecture and Infrastructure',
+    track: 'DEVSECOPS',
+    meta: '',
+    photoUrl: './assets/speakers/gangadhar-ure.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/gangadharure',
+    isRevealed: true
   },
   {
     id: 'spk-02',
@@ -57,45 +67,65 @@ export class SpeakersController {
           <span class="section-tag mono">(02) // FEATURED KEYNOTES & TECHNICAL SESSIONS</span>
           <h2 class="section-headline">MEET THE SPEAKERS.</h2>
           <p class="section-sub">
-            Confirmed keynote leaders, AWS specialists, and technical architects joining us on 27 December 2026 at Seasons 24, Wagholi. Official speaker names and session topics releasing soon.
+            Industry practitioners bringing real-world cloud architecture, security, and live engineering demos to Seasons 24, Wagholi on 27 December 2026.
           </p>
         </div>
 
         <!-- Telemetry Status Strip -->
         <div class="speakers-status-banner mono">
           <div class="csb-left">
-            <span class="csb-title">[STATUS: LINEUP ANNOUNCEMENT UNDERWAY]</span>
+            <span class="csb-title">[STATUS: LINEUP REVEAL 01 LIVE]</span>
             <span class="csb-sep">//</span>
-            <span>7+ SPEAKERS ANNOUNCING SOON</span>
+            <span>1 / 7+ SPEAKERS ANNOUNCED</span>
           </div>
           <div class="csb-right">
-            <span class="csb-status-pill">[RELEASING SOON]</span>
+            <span class="csb-status-pill csb-pill-live">[DROP 01 LIVE]</span>
           </div>
         </div>
 
-        <!-- Speaker Cards Grid (4 Clean Teaser Cards) -->
+        <!-- Speaker Cards Grid -->
         <div class="speakers-grid speakers-grid-four">
           ${SESSIONS_DATA.map(s => `
-            <div class="speaker-card" id="card-${s.id}">
-              <!-- Framed Classified Avatar Box -->
+            <div class="speaker-card ${s.isRevealed ? 'is-revealed' : ''}" id="card-${s.id}">
+              <!-- Framed Speaker Portrait / Avatar Box -->
               <div class="speaker-photo-frame">
+                ${s.track ? `<span class="speaker-track-tag mono">[${s.track}]</span>` : ''}
                 <img
                   src="${s.photoUrl}"
-                  alt="${s.title} — Topic Releasing Soon"
+                  alt="${s.isRevealed ? `${s.title} — ${s.topicTitle || s.topicNote}` : `${s.title} — Topic Releasing Soon`}"
                   class="speaker-photo-img"
                   loading="lazy"
                   data-fallback="./assets/avatars/${s.id.replace('spk-', 'drop-')}.svg"
                 />
               </div>
 
-              <!-- Spacious Minimal Content -->
+              <!-- Editorial Content -->
               <div class="speaker-content">
                 <span class="speaker-drop-tag mono">[${s.badge}]</span>
                 <h3 class="speaker-title">${s.title}</h3>
-                <p class="speaker-topic-placeholder">${s.topicNote}</p>
+                ${s.isRevealed ? `
+                  ${s.role ? `<p class="speaker-role mono">${s.role}</p>` : ''}
+                  ${s.topicTitle ? `
+                    <div class="speaker-topic-box">
+                      <span class="speaker-topic-kicker mono">TOPIC //</span>
+                      <p class="speaker-topic-name">${s.topicTitle}</p>
+                    </div>
+                  ` : ''}
+                ` : `
+                  <p class="speaker-topic-placeholder">${s.topicNote}</p>
+                `}
 
                 <div class="speaker-meta-strip mono">
-                  <span>${s.meta}</span>
+                  ${s.meta ? `<span>${s.meta}</span>` : ''}
+                  ${s.linkedinUrl ? `
+                    <a
+                      href="${s.linkedinUrl}"
+                      class="speaker-social-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="${s.title} on LinkedIn"
+                    >LINKEDIN -></a>
+                  ` : ''}
                 </div>
               </div>
             </div>

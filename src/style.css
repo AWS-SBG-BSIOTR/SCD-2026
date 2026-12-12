@@ -1556,6 +1556,11 @@ footer {
   font-weight: 700;
 }
 
+.csb-status-pill.csb-pill-live {
+  background-color: var(--color-black);
+  color: #FFFFFF;
+}
+
 .speakers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
@@ -1609,6 +1614,7 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
   display: block;
   transition: transform 0.3s ease;
 }
@@ -1660,6 +1666,41 @@ footer {
   color: var(--color-vermilion);
 }
 
+.speaker-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-brown);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px 0;
+}
+
+.speaker-topic-box {
+  border-left: 3px solid var(--color-vermilion);
+  background-color: #FAF7F0;
+  padding: 6px 10px;
+  margin: 0 0 14px 0;
+}
+
+.speaker-topic-kicker {
+  display: block;
+  font-size: 0.60rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--color-brown);
+  margin-bottom: 2px;
+}
+
+.speaker-topic-name {
+  font-family: var(--font-display);
+  font-size: 0.90rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #000000;
+  margin: 0;
+}
+
 .speaker-topic-placeholder {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -1673,6 +1714,8 @@ footer {
 .speaker-meta-strip {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 0.7rem;
   font-family: var(--font-mono);
@@ -1682,6 +1725,27 @@ footer {
   margin-top: auto;
   padding-top: 10px;
   border-top: 1px dashed rgba(0, 0, 0, 0.14);
+}
+
+.speaker-social-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 1.5px solid #000000;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.speaker-social-link:hover {
+  background-color: var(--color-vermilion);
+  border-color: var(--color-vermilion);
+  color: #FFFFFF;
+  transform: translate(-1px, -1px);
 }
 
 /* ==========================================================================
@@ -2183,6 +2247,8 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 0.78rem;
   font-weight: 700;
   border-bottom: 2px solid var(--color-black);
@@ -2192,6 +2258,13 @@ footer {
 
 .sponsors-subgroup {
   width: 100%;
+}
+
+.sponsors-tier-divider {
+  width: 100%;
+  height: 0;
+  border-top: 2px dashed rgba(1, 1, 1, 0.22);
+  margin: 32px 0 28px 0;
 }
 
 .sponsors-logo-grid {
@@ -2228,6 +2301,21 @@ footer {
 .sponsor-logo-card.tier-titlesponsor {
   border-color: var(--color-vermilion);
   background-color: #FFFDF9;
+}
+
+.sponsor-logo-card.tier-ticketingpartner {
+  border-color: var(--color-black);
+  background-color: #FFFFFF;
+}
+
+.sponsor-logo-card.tier-ticketingpartner:hover {
+  border-color: #572148;
+  box-shadow: 6px 6px 0px #572148;
+}
+
+.sponsor-logo-img.logo-tp-konfhub {
+  max-height: 44px;
+  max-width: 78%;
 }
 
 .logo-frame {
@@ -5368,8 +5456,20 @@ footer {
   .speakers-status-banner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 8px;
     padding: 10px 12px;
+  }
+
+  .csb-left {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 6px;
+    font-size: 0.64rem;
+    line-height: 1.35;
+  }
+
+  .csb-sep {
+    display: none;
   }
 
   /* Mobile 2-Column Speaker Grid ("Two Under Two") */
@@ -5446,6 +5546,29 @@ footer {
     word-break: break-word;
   }
 
+  .speaker-role {
+    font-size: 0.64rem;
+    line-height: 1.4;
+    margin: 0 0 8px 0;
+    overflow-wrap: break-word;
+  }
+
+  .speaker-topic-box {
+    border-left: 2px solid var(--color-vermilion);
+    padding: 4px 7px;
+    margin: 0 0 10px 0;
+  }
+
+  .speaker-topic-kicker {
+    font-size: 0.54rem;
+  }
+
+  .speaker-topic-name {
+    font-size: 0.76rem;
+    line-height: 1.28;
+    overflow-wrap: break-word;
+  }
+
   .speaker-topic-placeholder {
     font-size: 0.72rem;
     line-height: 1.45;
@@ -5458,6 +5581,11 @@ footer {
     gap: 5px;
     flex-wrap: wrap;
     margin-bottom: 0;
+  }
+
+  .speaker-social-link {
+    padding: 2px 6px;
+    font-size: 0.56rem;
   }
 
   /* Section 03: Master Schedule & Timeline */
@@ -6006,6 +6134,10 @@ footer {
     gap: 10px;
   }
 
+  .sponsors-tier-divider {
+    margin: 22px 0 18px 0;
+  }
+
   .sponsors-grid-tier .tier-titlesponsor {
     grid-column: auto;
   }
@@ -6035,6 +6167,11 @@ footer {
     padding: 16px 14px;
     gap: 14px;
     margin-top: 24px;
+  }
+
+  .cta-strip-text {
+    flex: none;
+    width: 100%;
   }
 
   .sponsors-cta-strip .btn-brutalist {

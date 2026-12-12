@@ -3,7 +3,7 @@ import { sound } from './audio';
 export interface SponsorPartnerItem {
   id: string;
   name: string;
-  category: 'SPONSOR';
+  category: 'SPONSOR' | 'TICKETING_PARTNER';
   tier: string;
   logoUrl: string;
   websiteUrl: string;
@@ -24,6 +24,17 @@ export const OFFICIAL_SPONSORS: SponsorPartnerItem[] = [
     tier: 'TITLE SPONSOR',
     logoUrl: './logos/aws-full.svg',
     websiteUrl: 'https://aws.amazon.com/'
+  }
+];
+
+export const TICKETING_PARTNERS: SponsorPartnerItem[] = [
+  {
+    id: 'tp-konfhub',
+    name: 'KonfHub',
+    category: 'TICKETING_PARTNER',
+    tier: 'TICKETING PARTNER',
+    logoUrl: './logos/konfhub-logo.svg',
+    websiteUrl: 'https://konfhub.com/aws-student-community-day-pune-2026'
   }
 ];
 
@@ -129,13 +140,13 @@ export class EcosystemController {
       <div class="ecosystem-section-wrapper">
         <div class="section-meta-header">
           <span class="section-tag mono">[AWS SCD 2026] // ECOSYSTEM & PROTOCOLS</span>
-          <h2 class="section-headline">Sponsors & Field Protocols.</h2>
+          <h2 class="section-headline">Sponsors, Partners & Field Protocols.</h2>
           <p class="section-sub">
-            Supported by premier cloud technology leaders for AWS Student Community Day 2026.
+            Supported by premier cloud technology leaders and platform partners for AWS Student Community Day 2026.
           </p>
         </div>
 
-        <!-- 1. SPONSORS SHOWCASE -->
+        <!-- 1. SPONSORS & TICKETING PARTNER SHOWCASE -->
         <div class="sponsors-showcase-block mono">
           <!-- Tier A: Official Sponsors -->
           <div class="sponsors-subgroup">
@@ -152,6 +163,33 @@ export class EcosystemController {
                   rel="noopener noreferrer" 
                   class="sponsor-logo-card tier-${item.tier.toLowerCase().replace(/[^a-z]/g, '')}" 
                   title="${item.name}">
+                  <div class="logo-frame">
+                    <img src="${item.logoUrl}" alt="${item.name}" class="sponsor-logo-img logo-${item.id}" loading="lazy" />
+                  </div>
+                  <span class="logo-brand-label mono">${item.name}</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Divider Between Official Sponsors & Ticketing Partner -->
+          <div class="sponsors-tier-divider"></div>
+
+          <!-- Tier B: Ticketing Partner -->
+          <div class="sponsors-subgroup">
+            <div class="block-header">
+              <span class="header-tag">TICKETING PARTNER</span>
+              <span class="header-meta">REGISTRATION · PLATFORM</span>
+            </div>
+
+            <div class="sponsors-logo-grid sponsors-grid-tier">
+              ${TICKETING_PARTNERS.map(item => `
+                <a 
+                  href="${item.websiteUrl}" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="sponsor-logo-card tier-${item.tier.toLowerCase().replace(/[^a-z]/g, '')}" 
+                  title="${item.name} — Official Ticketing Partner">
                   <div class="logo-frame">
                     <img src="${item.logoUrl}" alt="${item.name}" class="sponsor-logo-img logo-${item.id}" loading="lazy" />
                   </div>

@@ -51,14 +51,14 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     id: 'slot-pending',
     timeStart: '10:00 AM',
     timeEnd: '04:15 PM',
-    title: 'Keynotes, Technical Sessions, Community Panel & Lunch — Releasing Soon',
-    speaker: 'Confirmed Speakers & Session Lineup',
-    speakerRole: 'Cloud · AI/GenAI · DevOps · Cloud Native · Security',
+    title: 'Keynotes, Technical Sessions, Community Panel & Lunch — Schedule On The Way',
+    speaker: 'Gangadhar Ure + 6+ Upcoming Speakers',
+    speakerRole: 'Cloud Architecture & Infrastructure · DevSecOps · AI/GenAI · Cloud Native',
     stage: 'Hall 1 & Dining Lawn',
-    track: 'RELEASING SOON',
+    track: 'ON THE WAY',
     isPending: true,
-    abstract: 'The detailed session-by-session lineup (speaker talks, technical deep-dives, community panel, tea breaks, and buffet lunch timings) will be published shortly and shared with all registered delegates.',
-    highlights: ['7+ Keynote & Technical Talks', 'Community Panel Discussion', 'Chai Breaks & Delicious Buffet Lunch', 'Final Timings Unlocking Soon']
+    abstract: 'The detailed session-by-session schedule — featuring Gangadhar Ure on Cloud Architecture and Infrastructure alongside upcoming speaker announcements, panel discussion, tea breaks, and buffet lunch — is on the way and will be shared with all registered delegates.',
+    highlights: ['Gangadhar Ure — Cloud Architecture and Infrastructure (Schedule On The Way)', '6+ Additional Speakers Revealing Soon', 'Community Panel Discussion & Buffet Lunch', 'Individual Session Timings Publishing Shortly']
   },
   {
     id: 'slot-closing',
@@ -151,7 +151,7 @@ export class ScheduleController {
           <span class="st-sep">//</span>
           <span class="st-item"><strong class="st-lbl">VENUE:</strong> SEASONS 24, WAGHOLI, PUNE</span>
           <span class="st-sep">//</span>
-          <span class="st-item"><strong class="st-lbl">AGENDA:</strong> <span class="text-accent">RELEASING SOON</span></span>
+          <span class="st-item"><strong class="st-lbl">AGENDA:</strong> <span class="text-accent">SCHEDULE ON THE WAY</span></span>
         </div>
 
         <!-- Utility Actions Toolbar -->
