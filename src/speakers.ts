@@ -20,7 +20,6 @@ export const SESSIONS_DATA: SpeakerSession[] = [
     role: 'DevSecOps Lead @ Wolters Kluwer // Founder, CloudAdhar',
     topicTitle: 'Cloud Architecture and Infrastructure',
     topicNote: 'Cloud Architecture and Infrastructure',
-    track: 'DEVSECOPS',
     meta: '',
     photoUrl: './assets/speakers/gangadhar-ure.jpg',
     linkedinUrl: 'https://www.linkedin.com/in/gangadharure',
@@ -32,7 +31,7 @@ export const SESSIONS_DATA: SpeakerSession[] = [
     title: 'SPEAKER 02',
     topicNote: 'Topic & Session Details Releasing Soon',
     meta: 'HALL 1 // LINEUP REVEAL UNDERWAY',
-    photoUrl: './assets/avatars/drop-02.svg?v=3'
+    photoUrl: './assets/avatars/drop-02.svg?v=4'
   },
   {
     id: 'spk-03',
@@ -40,7 +39,7 @@ export const SESSIONS_DATA: SpeakerSession[] = [
     title: 'SPEAKER 03',
     topicNote: 'Topic & Session Details Releasing Soon',
     meta: 'HALL 1 // LINEUP REVEAL UNDERWAY',
-    photoUrl: './assets/avatars/drop-03.svg?v=3'
+    photoUrl: './assets/avatars/drop-03.svg?v=4'
   },
   {
     id: 'spk-04',
@@ -48,7 +47,7 @@ export const SESSIONS_DATA: SpeakerSession[] = [
     title: 'SPEAKER 04',
     topicNote: 'Topic & Session Details Releasing Soon',
     meta: 'HALL 1 // LINEUP REVEAL UNDERWAY',
-    photoUrl: './assets/avatars/drop-04.svg?v=3'
+    photoUrl: './assets/avatars/drop-04.svg?v=4'
   }
 ];
 
@@ -95,7 +94,7 @@ export class SpeakersController {
                   alt="${s.isRevealed ? `${s.title} — ${s.topicTitle || s.topicNote}` : `${s.title} — Topic Releasing Soon`}"
                   class="speaker-photo-img"
                   loading="lazy"
-                  data-fallback="./assets/avatars/${s.id.replace('spk-', 'drop-')}.svg"
+                  data-fallback="./assets/avatars/${s.id.replace('spk-', 'drop-')}.svg?v=4"
                 />
               </div>
 
