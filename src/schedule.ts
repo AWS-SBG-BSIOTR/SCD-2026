@@ -52,13 +52,13 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     timeStart: '10:00 AM',
     timeEnd: '04:15 PM',
     title: 'Keynotes, Technical Sessions, Community Panel & Lunch — Schedule On The Way',
-    speaker: 'Gangadhar Ure + 6+ Upcoming Speakers',
-    speakerRole: 'Cloud Architecture & Infrastructure · DevSecOps · AI/GenAI · Cloud Native',
+    speaker: 'Confirmed Speakers & Technical Tracks',
+    speakerRole: 'Cloud Architecture · AI/GenAI · DevSecOps · Cloud Native · Security',
     stage: 'Hall 1 & Dining Lawn',
     track: 'ON THE WAY',
     isPending: true,
-    abstract: 'The detailed session-by-session schedule — featuring Gangadhar Ure on Cloud Architecture and Infrastructure alongside upcoming speaker announcements, panel discussion, tea breaks, and buffet lunch — is on the way and will be shared with all registered delegates.',
-    highlights: ['Gangadhar Ure — Cloud Architecture and Infrastructure (Schedule On The Way)', '6+ Additional Speakers Revealing Soon', 'Community Panel Discussion & Buffet Lunch', 'Individual Session Timings Publishing Shortly']
+    abstract: 'The detailed session-by-session schedule — covering keynotes, technical talks, community panel, chai breaks, and buffet lunch — is on the way and will be updated shortly.',
+    highlights: ['7+ Keynote & Technical Talks', 'Community Panel Discussion', 'Chai Breaks & Buffet Lunch', 'Full Timetable On The Way']
   },
   {
     id: 'slot-closing',

@@ -27,11 +27,15 @@ export const SESSIONS_DATA: SpeakerSession[] = [
   },
   {
     id: 'spk-02',
-    badge: 'LINEUP DROP 02',
-    title: 'SPEAKER 02',
-    topicNote: 'Topic & Session Details Releasing Soon',
-    meta: 'HALL 1 // LINEUP REVEAL UNDERWAY',
-    photoUrl: './assets/avatars/drop-02.svg?v=4'
+    badge: 'SPEAKER 02 // CONFIRMED',
+    title: 'Abhishek Maurya',
+    role: 'Senior Cloud Engineer | AWS Community Builder',
+    topicTitle: 'From Single Agent to Multi-Agent Systems: Designing Collaborative AI Workflows on AWS',
+    topicNote: 'From Single Agent to Multi-Agent Systems: Designing Collaborative AI Workflows on AWS',
+    meta: '',
+    photoUrl: './assets/speakers/abhishek-maurya.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/abhitnc/',
+    isRevealed: true
   },
   {
     id: 'spk-03',
@@ -73,12 +77,12 @@ export class SpeakersController {
         <!-- Telemetry Status Strip -->
         <div class="speakers-status-banner mono">
           <div class="csb-left">
-            <span class="csb-title">[STATUS: LINEUP REVEAL 01 LIVE]</span>
+            <span class="csb-title">[STATUS: LINEUP REVEAL 02 LIVE]</span>
             <span class="csb-sep">//</span>
-            <span>1 / 7+ SPEAKERS ANNOUNCED</span>
+            <span>2 / 7+ SPEAKERS ANNOUNCED</span>
           </div>
           <div class="csb-right">
-            <span class="csb-status-pill csb-pill-live">[DROP 01 LIVE]</span>
+            <span class="csb-status-pill csb-pill-live">[DROP 02 LIVE]</span>
           </div>
         </div>
 

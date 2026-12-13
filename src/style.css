@@ -2313,8 +2313,38 @@ footer {
   box-shadow: 6px 6px 0px #572148;
 }
 
+.sponsor-logo-card.tier-communitypartner {
+  border-color: var(--color-black);
+  background-color: #FFFFFF;
+  padding: 14px 16px 14px 16px;
+}
+
+.sponsor-logo-card.tier-communitypartner .logo-frame {
+  height: 82px;
+  padding: 0;
+}
+
+.sponsor-logo-card.is-static {
+  cursor: default;
+}
+
+.sponsor-logo-card.is-static:hover {
+  transform: none;
+  box-shadow: 4px 4px 0px var(--color-black);
+  border-color: var(--color-black);
+}
+
+.sponsor-logo-card.is-static:hover .sponsor-logo-img {
+  transform: none;
+}
+
 .sponsor-logo-img.logo-tp-konfhub {
   max-height: 44px;
+  max-width: 78%;
+}
+
+.sponsor-logo-img.logo-cp-genxcode {
+  max-height: 82px;
   max-width: 78%;
 }
 
@@ -6142,17 +6172,25 @@ footer {
     grid-column: auto;
   }
 
-  .sponsor-logo-card {
+  .sponsor-logo-card,
+  .sponsor-logo-card.tier-communitypartner {
     min-height: 110px;
     padding: 14px 10px 10px 10px;
     box-shadow: 3px 3px 0px var(--color-black);
   }
 
-  .logo-frame {
-    height: 48px;
+  .sponsor-logo-card.is-static:hover {
+    box-shadow: 3px 3px 0px var(--color-black);
   }
 
-  .sponsor-logo-img {
+  .logo-frame,
+  .sponsor-logo-card.tier-communitypartner .logo-frame {
+    height: 48px;
+    padding: 4px;
+  }
+
+  .sponsor-logo-img,
+  .sponsor-logo-img.logo-cp-genxcode {
     max-height: 44px;
     max-width: 90%;
   }

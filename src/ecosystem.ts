@@ -3,10 +3,10 @@ import { sound } from './audio';
 export interface SponsorPartnerItem {
   id: string;
   name: string;
-  category: 'SPONSOR' | 'TICKETING_PARTNER';
+  category: 'SPONSOR' | 'TICKETING_PARTNER' | 'COMMUNITY_PARTNER';
   tier: string;
   logoUrl: string;
-  websiteUrl: string;
+  websiteUrl?: string;
 }
 
 export interface FAQEntry {
@@ -35,6 +35,16 @@ export const TICKETING_PARTNERS: SponsorPartnerItem[] = [
     tier: 'TICKETING PARTNER',
     logoUrl: './logos/konfhub-logo.svg',
     websiteUrl: 'https://konfhub.com/aws-student-community-day-pune-2026'
+  }
+];
+
+export const COMMUNITY_PARTNERS: SponsorPartnerItem[] = [
+  {
+    id: 'cp-genxcode',
+    name: 'GenxCode',
+    category: 'COMMUNITY_PARTNER',
+    tier: 'COMMUNITY PARTNER',
+    logoUrl: './logos/genxcode-logo.png'
   }
 ];
 
@@ -100,6 +110,35 @@ export class EcosystemController {
       : FAQ_LIST.filter(f => f.category === this.activeCategory);
   }
 
+  private renderPartnerCard(item: SponsorPartnerItem): string {
+    const tierClass = `tier-${item.tier.toLowerCase().replace(/[^a-z]/g, '')}`;
+    const inner = `
+      <div class="logo-frame">
+        <img src="${item.logoUrl}" alt="${item.name}" class="sponsor-logo-img logo-${item.id}" loading="lazy" />
+      </div>
+      <span class="logo-brand-label mono">${item.name}</span>
+    `;
+
+    if (item.websiteUrl) {
+      return `
+        <a
+          href="${item.websiteUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sponsor-logo-card ${tierClass}"
+          title="${item.name}">
+          ${inner}
+        </a>
+      `;
+    }
+
+    return `
+      <div class="sponsor-logo-card ${tierClass} is-static">
+        ${inner}
+      </div>
+    `;
+  }
+
   private renderFaqItems(filteredFaq: FAQEntry[]): string {
     return filteredFaq
       .map(f => {
@@ -156,19 +195,7 @@ export class EcosystemController {
             </div>
 
             <div class="sponsors-logo-grid sponsors-grid-tier">
-              ${OFFICIAL_SPONSORS.map(item => `
-                <a 
-                  href="${item.websiteUrl}" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="sponsor-logo-card tier-${item.tier.toLowerCase().replace(/[^a-z]/g, '')}" 
-                  title="${item.name}">
-                  <div class="logo-frame">
-                    <img src="${item.logoUrl}" alt="${item.name}" class="sponsor-logo-img logo-${item.id}" loading="lazy" />
-                  </div>
-                  <span class="logo-brand-label mono">${item.name}</span>
-                </a>
-              `).join('')}
+              ${OFFICIAL_SPONSORS.map(item => this.renderPartnerCard(item)).join('')}
             </div>
           </div>
 
@@ -183,19 +210,22 @@ export class EcosystemController {
             </div>
 
             <div class="sponsors-logo-grid sponsors-grid-tier">
-              ${TICKETING_PARTNERS.map(item => `
-                <a 
-                  href="${item.websiteUrl}" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="sponsor-logo-card tier-${item.tier.toLowerCase().replace(/[^a-z]/g, '')}" 
-                  title="${item.name} — Official Ticketing Partner">
-                  <div class="logo-frame">
-                    <img src="${item.logoUrl}" alt="${item.name}" class="sponsor-logo-img logo-${item.id}" loading="lazy" />
-                  </div>
-                  <span class="logo-brand-label mono">${item.name}</span>
-                </a>
-              `).join('')}
+              ${TICKETING_PARTNERS.map(item => this.renderPartnerCard(item)).join('')}
+            </div>
+          </div>
+
+          <!-- Divider Between Ticketing Partner & Community Partners -->
+          <div class="sponsors-tier-divider"></div>
+
+          <!-- Tier C: Community Partners -->
+          <div class="sponsors-subgroup">
+            <div class="block-header">
+              <span class="header-tag">COMMUNITY PARTNERS</span>
+              <span class="header-meta">ECOSYSTEM · CAMPUS</span>
+            </div>
+
+            <div class="sponsors-logo-grid sponsors-grid-tier">
+              ${COMMUNITY_PARTNERS.map(item => this.renderPartnerCard(item)).join('')}
             </div>
           </div>
 
