@@ -40,6 +40,14 @@ export const TICKETING_PARTNERS: SponsorPartnerItem[] = [
 
 export const COMMUNITY_PARTNERS: SponsorPartnerItem[] = [
   {
+    id: 'cp-awsug',
+    name: 'AWS User Group Pune',
+    category: 'COMMUNITY_PARTNER',
+    tier: 'COMMUNITY PARTNER',
+    logoUrl: './logos/aws-ug-pune.png',
+    websiteUrl: 'https://www.awsugpune.in/'
+  },
+  {
     id: 'cp-genxcode',
     name: 'GenxCode',
     category: 'COMMUNITY_PARTNER',
@@ -125,7 +133,7 @@ export class EcosystemController {
           href="${item.websiteUrl}"
           target="_blank"
           rel="noopener noreferrer"
-          class="sponsor-logo-card ${tierClass}"
+          class="sponsor-logo-card ${tierClass} card-${item.id}"
           title="${item.name}">
           ${inner}
         </a>
@@ -133,7 +141,7 @@ export class EcosystemController {
     }
 
     return `
-      <div class="sponsor-logo-card ${tierClass} is-static">
+      <div class="sponsor-logo-card ${tierClass} card-${item.id} is-static">
         ${inner}
       </div>
     `;
@@ -224,7 +232,7 @@ export class EcosystemController {
               <span class="header-meta">ECOSYSTEM · CAMPUS</span>
             </div>
 
-            <div class="sponsors-logo-grid sponsors-grid-tier">
+            <div class="sponsors-logo-grid community-grid-tier">
               ${COMMUNITY_PARTNERS.map(item => this.renderPartnerCard(item)).join('')}
             </div>
           </div>

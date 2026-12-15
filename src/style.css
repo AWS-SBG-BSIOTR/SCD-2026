@@ -2277,6 +2277,10 @@ footer {
   grid-template-columns: minmax(0, 420px);
 }
 
+.community-grid-tier {
+  grid-template-columns: repeat(2, minmax(0, 420px));
+}
+
 .sponsor-logo-card {
   background-color: #FFFFFF;
   border: 2px solid var(--color-black);
@@ -2309,14 +2313,24 @@ footer {
 }
 
 .sponsor-logo-card.tier-ticketingpartner:hover {
-  border-color: #572148;
-  box-shadow: 6px 6px 0px #572148;
+  border-color: #002E6E;
+  box-shadow: 6px 6px 0px #002E6E;
 }
 
 .sponsor-logo-card.tier-communitypartner {
   border-color: var(--color-black);
   background-color: #FFFFFF;
   padding: 14px 16px 14px 16px;
+}
+
+.sponsor-logo-card.tier-communitypartner:hover {
+  border-color: #6F45A5;
+  box-shadow: 6px 6px 0px #6F45A5;
+}
+
+.sponsor-logo-card.card-cp-awsug:hover {
+  border-color: #1B365D;
+  box-shadow: 6px 6px 0px #1B365D;
 }
 
 .sponsor-logo-card.tier-communitypartner .logo-frame {
@@ -2328,18 +2342,13 @@ footer {
   cursor: default;
 }
 
-.sponsor-logo-card.is-static:hover {
-  transform: none;
-  box-shadow: 4px 4px 0px var(--color-black);
-  border-color: var(--color-black);
-}
-
-.sponsor-logo-card.is-static:hover .sponsor-logo-img {
-  transform: none;
-}
-
 .sponsor-logo-img.logo-tp-konfhub {
   max-height: 44px;
+  max-width: 78%;
+}
+
+.sponsor-logo-img.logo-cp-awsug {
+  max-height: 80px;
   max-width: 78%;
 }
 
@@ -6159,7 +6168,8 @@ footer {
     padding: 18px 14px;
   }
 
-  .sponsors-grid-tier {
+  .sponsors-grid-tier,
+  .community-grid-tier {
     grid-template-columns: 1fr !important;
     gap: 10px;
   }
@@ -6179,10 +6189,6 @@ footer {
     box-shadow: 3px 3px 0px var(--color-black);
   }
 
-  .sponsor-logo-card.is-static:hover {
-    box-shadow: 3px 3px 0px var(--color-black);
-  }
-
   .logo-frame,
   .sponsor-logo-card.tier-communitypartner .logo-frame {
     height: 48px;
@@ -6190,6 +6196,7 @@ footer {
   }
 
   .sponsor-logo-img,
+  .sponsor-logo-img.logo-cp-awsug,
   .sponsor-logo-img.logo-cp-genxcode {
     max-height: 44px;
     max-width: 90%;
