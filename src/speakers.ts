@@ -39,11 +39,15 @@ export const SESSIONS_DATA: SpeakerSession[] = [
   },
   {
     id: 'spk-03',
-    badge: 'LINEUP DROP 03',
-    title: 'SPEAKER 03',
-    topicNote: 'Topic & Session Details Releasing Soon',
-    meta: 'HALL 1 // LINEUP REVEAL UNDERWAY',
-    photoUrl: './assets/avatars/drop-03.svg?v=4'
+    badge: 'SPEAKER 03 // CONFIRMED',
+    title: 'Tribhuvan Mishra',
+    role: 'Forward Deployed Engineer @ Wipro | AWS Golden Jacket',
+    topicTitle: 'Software Development 2.0: The AI-DLC Era',
+    topicNote: 'Software Development 2.0: The AI-DLC Era',
+    meta: '',
+    photoUrl: './assets/speakers/tribhuvan-mishra.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/tribhuban4848',
+    isRevealed: true
   },
   {
     id: 'spk-04',
@@ -77,12 +81,12 @@ export class SpeakersController {
         <!-- Telemetry Status Strip -->
         <div class="speakers-status-banner mono">
           <div class="csb-left">
-            <span class="csb-title">[STATUS: LINEUP REVEAL 02 LIVE]</span>
+            <span class="csb-title">[STATUS: LINEUP REVEAL 03 LIVE]</span>
             <span class="csb-sep">//</span>
-            <span>2 / 7+ SPEAKERS ANNOUNCED</span>
+            <span>3 / 7+ SPEAKERS ANNOUNCED</span>
           </div>
           <div class="csb-right">
-            <span class="csb-status-pill csb-pill-live">[DROP 02 LIVE]</span>
+            <span class="csb-status-pill csb-pill-live">[DROP 03 LIVE]</span>
           </div>
         </div>
 
