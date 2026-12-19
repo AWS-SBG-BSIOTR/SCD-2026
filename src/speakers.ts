@@ -51,11 +51,15 @@ export const SESSIONS_DATA: SpeakerSession[] = [
   },
   {
     id: 'spk-04',
-    badge: 'LINEUP DROP 04',
-    title: 'SPEAKER 04',
-    topicNote: 'Topic & Session Details Releasing Soon',
-    meta: 'HALL 1 // LINEUP REVEAL UNDERWAY',
-    photoUrl: './assets/avatars/drop-04.svg?v=4'
+    badge: 'SPEAKER 04 // CONFIRMED',
+    title: 'Dr. Rahul Gaikwad',
+    role: 'Staff Solution Architect @ HashiCorp | 3x AWS Golden Jacket',
+    topicTitle: 'Agents Without Borders: Build Anywhere, Govern Centrally',
+    topicNote: 'Agents Without Borders: Build Anywhere, Govern Centrally',
+    meta: '',
+    photoUrl: './assets/speakers/rahul-gaikwad.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/dr-rahul-gaikwad',
+    isRevealed: true
   }
 ];
 
@@ -81,12 +85,12 @@ export class SpeakersController {
         <!-- Telemetry Status Strip -->
         <div class="speakers-status-banner mono">
           <div class="csb-left">
-            <span class="csb-title">[STATUS: LINEUP REVEAL 03 LIVE]</span>
+            <span class="csb-title">[STATUS: LINEUP REVEAL 04 LIVE]</span>
             <span class="csb-sep">//</span>
-            <span>3 / 7+ SPEAKERS ANNOUNCED</span>
+            <span>4 / 7+ SPEAKERS ANNOUNCED</span>
           </div>
           <div class="csb-right">
-            <span class="csb-status-pill csb-pill-live">[DROP 03 LIVE]</span>
+            <span class="csb-status-pill csb-pill-live">[DROP 04 LIVE]</span>
           </div>
         </div>
 
