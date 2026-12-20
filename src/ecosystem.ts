@@ -44,8 +44,7 @@ export const COMMUNITY_PARTNERS: SponsorPartnerItem[] = [
     name: 'AWS User Group Pune',
     category: 'COMMUNITY_PARTNER',
     tier: 'COMMUNITY PARTNER',
-    logoUrl: './logos/aws-ug-pune.png',
-    websiteUrl: 'https://www.awsugpune.in/'
+    logoUrl: './logos/aws-ug-pune.png'
   },
   {
     id: 'cp-genxcode',
