@@ -60,6 +60,18 @@ export const SESSIONS_DATA: SpeakerSession[] = [
     photoUrl: './assets/speakers/rahul-gaikwad.jpg',
     linkedinUrl: 'https://www.linkedin.com/in/dr-rahul-gaikwad',
     isRevealed: true
+  },
+  {
+    id: 'spk-05',
+    badge: 'SPEAKER 05 // CONFIRMED',
+    title: 'Himanshu Sangshetti',
+    role: 'AI Engineer | AWS Community Builder',
+    topicTitle: 'Git for Databases on AWS with Amazon Aurora Branching',
+    topicNote: 'Git for Databases on AWS with Amazon Aurora Branching',
+    meta: '',
+    photoUrl: './assets/speakers/himanshu-sangshetti.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/himanshu-sangshetti/',
+    isRevealed: true
   }
 ];
 
@@ -85,12 +97,12 @@ export class SpeakersController {
         <!-- Telemetry Status Strip -->
         <div class="speakers-status-banner mono">
           <div class="csb-left">
-            <span class="csb-title">[STATUS: LINEUP REVEAL 04 LIVE]</span>
+            <span class="csb-title">[STATUS: LINEUP REVEAL 05 LIVE]</span>
             <span class="csb-sep">//</span>
-            <span>4 / 7+ SPEAKERS ANNOUNCED</span>
+            <span>5 / 7+ SPEAKERS ANNOUNCED</span>
           </div>
           <div class="csb-right">
-            <span class="csb-status-pill csb-pill-live">[DROP 04 LIVE]</span>
+            <span class="csb-status-pill csb-pill-live">[DROP 05 LIVE]</span>
           </div>
         </div>
 
