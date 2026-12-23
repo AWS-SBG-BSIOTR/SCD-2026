@@ -260,7 +260,7 @@ export class PassGeneratorController {
                   </div>
                   <div class="meta-cell">
                     <span class="lbl">EVENT HOURS:</span>
-                    <strong class="val">27 DEC 2026 · 08:00–17:00 IST</strong>
+                    <strong class="val">27 DEC 2026 · 08:00–16:00 IST</strong>
                   </div>
                 </div>
               </div>
@@ -1288,7 +1288,7 @@ export class PassGeneratorController {
     ctx.fillText('EVENT DATE & TIME:', 420, 842);
     ctx.fillStyle = '#010101';
     ctx.font = '700 17px "Space Mono", monospace';
-    ctx.fillText('27 DEC 2026 // 08:00–17:00 IST', 420, 872, 310);
+    ctx.fillText('27 DEC 2026 // 08:00–16:00 IST', 420, 872, 310);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#5A554A';

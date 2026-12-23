@@ -33,7 +33,7 @@ export const OFFICIAL_PASS: SinglePassDetails = {
   badge: 'OFFICIAL ADMISSION: IN-PERSON DELEGATE',
   edition: 'PUNE BUILDER SPECIAL // EDITION 2026',
   date: '27 DECEMBER 2026',
-  hours: '08:00 AM – 05:00 PM IST',
+  hours: '08:00 AM – 04:00 PM IST',
   venue: 'SEASONS 24, WAGHOLI, PUNE',
   access: 'STUDENT BUILDERS & PROFESSIONALS',
   konfhubUrl: 'https://konfhub.com/aws-student-community-day-pune-2026'

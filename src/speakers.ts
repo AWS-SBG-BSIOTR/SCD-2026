@@ -10,20 +10,34 @@ export interface SpeakerSession {
   photoUrl: string;
   linkedinUrl?: string;
   isRevealed?: boolean;
+  isKeynote?: boolean;
+}
+
+export interface PanelSeat {
+  id: string;
+  roleTag: 'MOD' | 'PANEL';
+  slotLabel: string;
+  name: string;
+  role: string;
+  speakerId?: string;
+  photoUrl?: string;
+  linkedinUrl?: string;
+  isRevealed: boolean;
 }
 
 export const SESSIONS_DATA: SpeakerSession[] = [
   {
     id: 'spk-01',
-    badge: 'SPEAKER 01 // CONFIRMED',
-    title: 'Gangadhar Ure',
-    role: 'DevSecOps Lead @ Wolters Kluwer // Founder, CloudAdhar',
-    topicTitle: 'Cloud Architecture and Infrastructure',
-    topicNote: 'Cloud Architecture and Infrastructure',
+    badge: 'KEYNOTE 01 // CONFIRMED',
+    title: 'Vishal Alhat',
+    role: 'Developer Advocate @ AWS | Former AWS Hero',
+    topicTitle: 'Coming Soon',
+    topicNote: 'Coming Soon',
     meta: '',
-    photoUrl: './assets/speakers/gangadhar-ure.jpg',
-    linkedinUrl: 'https://www.linkedin.com/in/gangadharure',
-    isRevealed: true
+    photoUrl: './assets/speakers/vishal-alhat.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/vishalalhat/',
+    isRevealed: true,
+    isKeynote: true
   },
   {
     id: 'spk-02',
@@ -40,18 +54,6 @@ export const SESSIONS_DATA: SpeakerSession[] = [
   {
     id: 'spk-03',
     badge: 'SPEAKER 03 // CONFIRMED',
-    title: 'Tribhuvan Mishra',
-    role: 'Forward Deployed Engineer @ Wipro | AWS Golden Jacket',
-    topicTitle: 'Software Development 2.0: The AI-DLC Era',
-    topicNote: 'Software Development 2.0: The AI-DLC Era',
-    meta: '',
-    photoUrl: './assets/speakers/tribhuvan-mishra.jpg',
-    linkedinUrl: 'https://www.linkedin.com/in/tribhuban4848',
-    isRevealed: true
-  },
-  {
-    id: 'spk-04',
-    badge: 'SPEAKER 04 // CONFIRMED',
     title: 'Dr. Rahul Gaikwad',
     role: 'Staff Solution Architect @ HashiCorp | 3x AWS Golden Jacket',
     topicTitle: 'Agents Without Borders: Build Anywhere, Govern Centrally',
@@ -59,6 +61,18 @@ export const SESSIONS_DATA: SpeakerSession[] = [
     meta: '',
     photoUrl: './assets/speakers/rahul-gaikwad.jpg',
     linkedinUrl: 'https://www.linkedin.com/in/dr-rahul-gaikwad',
+    isRevealed: true
+  },
+  {
+    id: 'spk-04',
+    badge: 'SPEAKER 04 // CONFIRMED',
+    title: 'Tribhuvan Mishra',
+    role: 'Forward Deployed Engineer @ Wipro | AWS Golden Jacket',
+    topicTitle: 'Software Development 2.0: The AI-DLC Era',
+    topicNote: 'Software Development 2.0: The AI-DLC Era',
+    meta: '',
+    photoUrl: './assets/speakers/tribhuvan-mishra.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/tribhuban4848',
     isRevealed: true
   },
   {
@@ -72,8 +86,87 @@ export const SESSIONS_DATA: SpeakerSession[] = [
     photoUrl: './assets/speakers/himanshu-sangshetti.jpg',
     linkedinUrl: 'https://www.linkedin.com/in/himanshu-sangshetti/',
     isRevealed: true
+  },
+  {
+    id: 'spk-06',
+    badge: 'SPEAKER 06 // CONFIRMED',
+    title: 'Gangadhar Ure',
+    role: 'DevSecOps Lead @ Wolters Kluwer // Founder, CloudAdhar',
+    topicTitle: 'Cloud Architecture and Infrastructure',
+    topicNote: 'Cloud Architecture and Infrastructure',
+    meta: '',
+    photoUrl: './assets/speakers/gangadhar-ure.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/gangadharure',
+    isRevealed: true
+  },
+  {
+    id: 'spk-07',
+    badge: 'SPEAKER 07 // CONFIRMED',
+    title: 'Shubham Londhe',
+    role: 'Senior Developer Advocate @ Temporal | Founder, TrainWithShubham',
+    topicTitle: 'Coming Soon',
+    topicNote: 'Coming Soon',
+    meta: '',
+    photoUrl: './assets/speakers/shubham-londhe.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/shubhamlondhe1996/',
+    isRevealed: true
   }
 ];
+
+export const PANEL_DATA: {
+  kicker: string;
+  headline: string;
+  statusBadge: string;
+  topicTitle: string;
+  seats: PanelSeat[];
+} = {
+  kicker: '// PANEL DISCUSSION',
+  headline: 'MEET OUR PANEL.',
+  statusBadge: '[12:00 – 12:30 PM IST]',
+  topicTitle: 'Coming Soon',
+  seats: [
+    {
+      id: 'panel-mod',
+      roleTag: 'MOD',
+      slotLabel: 'M',
+      name: 'Disha Pure',
+      role: 'AWS SBG Leader | Symbiosis University',
+      photoUrl: './assets/panel/disha-pure.jpg',
+      linkedinUrl: 'https://www.linkedin.com/in/disha-pure-96b43b354/',
+      isRevealed: true
+    },
+    {
+      id: 'panel-01',
+      roleTag: 'PANEL',
+      slotLabel: '01',
+      name: 'Sayan Moitra',
+      role: 'Lead Platform Engineer @ Mastercard',
+      photoUrl: './assets/panel/sayan-moitra.jpg',
+      linkedinUrl: 'https://www.linkedin.com/in/sayanmoitra/',
+      isRevealed: true
+    },
+    {
+      id: 'panel-02',
+      roleTag: 'PANEL',
+      slotLabel: '02',
+      name: 'Sanika Kotgire',
+      role: 'AI & Data Engineer @ ZS',
+      photoUrl: './assets/panel/sanika-kotgire.jpg',
+      linkedinUrl: 'https://www.linkedin.com/in/sanika-kotgire-69b361234/',
+      isRevealed: true
+    },
+    {
+      id: 'panel-03',
+      roleTag: 'PANEL',
+      slotLabel: '03',
+      name: 'Dishant Gandhi',
+      role: 'Lead AI Engineer @ Carpe Diem',
+      photoUrl: './assets/panel/dishant-gandhi.jpg',
+      linkedinUrl: 'https://www.linkedin.com/in/dishant-gandhi/',
+      isRevealed: true
+    }
+  ]
+};
 
 export class SpeakersController {
   private container: HTMLElement;
@@ -84,6 +177,13 @@ export class SpeakersController {
   }
 
   private render() {
+    const panelRoleMap = new Map<string, 'MOD' | 'PANEL'>();
+    PANEL_DATA.seats.forEach((seat) => {
+      if (seat.speakerId) {
+        panelRoleMap.set(seat.speakerId, seat.roleTag);
+      }
+    });
+
     this.container.innerHTML = `
       <div class="speakers-section-wrapper">
         <div class="section-meta-header">
@@ -97,19 +197,21 @@ export class SpeakersController {
         <!-- Telemetry Status Strip -->
         <div class="speakers-status-banner mono">
           <div class="csb-left">
-            <span class="csb-title">[STATUS: LINEUP REVEAL 05 LIVE]</span>
+            <span class="csb-title">[STATUS: LINEUP REVEAL 07 LIVE]</span>
             <span class="csb-sep">//</span>
-            <span>5 / 7+ SPEAKERS ANNOUNCED</span>
+            <span>7 / 7+ SPEAKERS ANNOUNCED</span>
           </div>
           <div class="csb-right">
-            <span class="csb-status-pill csb-pill-live">[DROP 05 LIVE]</span>
+            <span class="csb-status-pill csb-pill-live">[DROP 07 LIVE]</span>
           </div>
         </div>
 
         <!-- Speaker Cards Grid -->
         <div class="speakers-grid speakers-grid-four">
-          ${SESSIONS_DATA.map(s => `
-            <div class="speaker-card ${s.isRevealed ? 'is-revealed' : ''}" id="card-${s.id}">
+          ${SESSIONS_DATA.map(s => {
+            const panelRole = panelRoleMap.get(s.id);
+            return `
+            <div class="speaker-card ${s.isRevealed ? 'is-revealed' : ''} ${s.isKeynote ? 'is-keynote' : ''}" id="card-${s.id}">
               <!-- Framed Speaker Portrait / Avatar Box -->
               <div class="speaker-photo-frame">
                 ${s.track ? `<span class="speaker-track-tag mono">[${s.track}]</span>` : ''}
@@ -124,7 +226,10 @@ export class SpeakersController {
 
               <!-- Editorial Content -->
               <div class="speaker-content">
-                <span class="speaker-drop-tag mono">[${s.badge}]</span>
+                <div class="speaker-kicker-row">
+                  <span class="speaker-drop-tag mono">[${s.badge}]</span>
+                  ${s.isKeynote ? `<span class="speaker-keynote-badge mono">KEYNOTE</span>` : ''}
+                </div>
                 <h3 class="speaker-title">${s.title}</h3>
                 ${s.isRevealed ? `
                   ${s.role ? `<p class="speaker-role mono">${s.role}</p>` : ''}
@@ -139,7 +244,10 @@ export class SpeakersController {
                 `}
 
                 <div class="speaker-meta-strip mono">
-                  ${s.meta ? `<span>${s.meta}</span>` : ''}
+                  ${panelRole
+                    ? `<span class="speaker-panel-tag ${panelRole === 'MOD' ? 'is-mod' : ''} mono">[+ ${panelRole}]</span>`
+                    : (s.meta ? `<span>${s.meta}</span>` : '')
+                  }
                   ${s.linkedinUrl ? `
                     <a
                       href="${s.linkedinUrl}"
@@ -152,7 +260,69 @@ export class SpeakersController {
                 </div>
               </div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
+        </div>
+
+        <!-- Meet Our Panel (Concept A — Framed Poster Card) -->
+        <div class="panel-section-wrapper" id="panel">
+          <div class="panel-header-row">
+            <div class="panel-header-left">
+              <span class="panel-kicker mono">${PANEL_DATA.kicker}</span>
+              <h3 class="panel-headline">${PANEL_DATA.headline}</h3>
+            </div>
+            <span class="panel-status-pill mono">${PANEL_DATA.statusBadge}</span>
+          </div>
+
+          <div class="panel-poster-card">
+            <div class="panel-topic-row">
+              <span class="panel-topic-kicker mono">TOPIC //</span>
+              <p class="panel-topic-title">${PANEL_DATA.topicTitle}</p>
+            </div>
+
+            <div class="panel-seats-grid">
+              ${PANEL_DATA.seats.map((seat) => {
+                const linkedSpeaker = seat.speakerId
+                  ? SESSIONS_DATA.find((sp) => sp.id === seat.speakerId)
+                  : undefined;
+                const displayName = linkedSpeaker ? linkedSpeaker.title : seat.name;
+                const displayRole = linkedSpeaker ? (linkedSpeaker.role || seat.role) : seat.role;
+                const displayPhoto = linkedSpeaker ? linkedSpeaker.photoUrl : seat.photoUrl;
+                const isMod = seat.roleTag === 'MOD';
+
+                return `
+                  <div class="panel-seat-card ${isMod ? 'is-mod' : ''} ${seat.isRevealed ? 'is-revealed' : 'is-locked'}" id="${seat.id}">
+                    <div class="panel-seat-top">
+                      <span class="panel-seat-badge ${isMod ? 'is-mod' : ''} mono">[${seat.roleTag}]</span>
+                      ${seat.isRevealed ? '' : `<span class="panel-seat-lock mono">[TBD]</span>`}
+                    </div>
+
+                    <div class="panel-seat-body">
+                      <div class="panel-seat-avatar ${seat.isRevealed && displayPhoto ? '' : 'is-placeholder'}">
+                        ${seat.isRevealed && displayPhoto
+                          ? `<img src="${displayPhoto}" alt="${displayName}" class="panel-seat-img" loading="lazy" />`
+                          : `<span class="panel-seat-monogram mono">[${seat.slotLabel}]</span>`
+                        }
+                      </div>
+                      <div class="panel-seat-info">
+                        <div class="panel-seat-name">${displayName}</div>
+                        <div class="panel-seat-role mono">${displayRole}</div>
+                      </div>
+                    </div>
+
+                    <div class="panel-seat-footer">
+                      ${seat.speakerId
+                        ? `<button type="button" class="panel-seat-action mono" data-jump-speaker="${seat.speakerId}">UP ^</button>`
+                        : seat.isRevealed && seat.linkedinUrl
+                          ? `<a href="${seat.linkedinUrl}" class="panel-seat-action mono" target="_blank" rel="noopener noreferrer" aria-label="${displayName} on LinkedIn">LINKEDIN -></a>`
+                          : `<span class="panel-seat-action is-idle mono">[ANNOUNCING SOON]</span>`
+                      }
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
         </div>
       </div>
     `;
@@ -164,6 +334,20 @@ export class SpeakersController {
           img.src = fallback;
         }
       }, { once: true });
+    });
+
+    this.container.querySelectorAll<HTMLButtonElement>('[data-jump-speaker]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const speakerId = btn.dataset.jumpSpeaker;
+        if (!speakerId) return;
+        const target = this.container.querySelector<HTMLElement>(`#card-${speakerId}`);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.remove('is-highlighted');
+        void target.offsetWidth;
+        target.classList.add('is-highlighted');
+        window.setTimeout(() => target.classList.remove('is-highlighted'), 1600);
+      });
     });
   }
 }
