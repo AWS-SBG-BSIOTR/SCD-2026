@@ -78,7 +78,7 @@ export const FAQ_LIST: FAQEntry[] = [
     id: 'faq-4',
     category: 'LOGISTICS',
     question: 'Will there be food, beverages, and conference swag?',
-    answer: 'Yes. All verified attendees receive delicious buffet lunch, morning breakfast with coffee/tea, evening high-tea, and AWS exclusive swags for participating builders.'
+    answer: 'Yes. All verified attendees receive morning breakfast with coffee/tea, a delicious buffet lunch, and AWS exclusive swags for participating builders.'
   },
   {
     id: 'faq-5',
@@ -90,7 +90,7 @@ export const FAQ_LIST: FAQEntry[] = [
     id: 'faq-6',
     category: 'TECHNICAL',
     question: 'Should I bring my laptop and charger?',
-    answer: 'Bringing your laptop and charger is recommended—we are planning 1–2 hands-on workshops alongside live cloud demos where you can build along in real time. However, it is completely up to you, and you can comfortably follow all talks and walkthroughs even if you prefer not to carry one.'
+    answer: 'Optional. All 7 speaker sessions and the panel discussion can be followed comfortably without a laptop, though bringing one is welcome if you want to follow along with demos or take notes.'
   },
   {
     id: 'faq-7',

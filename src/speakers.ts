@@ -104,8 +104,8 @@ export const SESSIONS_DATA: SpeakerSession[] = [
     badge: 'SPEAKER 07 // CONFIRMED',
     title: 'Shubham Londhe',
     role: 'Senior Developer Advocate @ Temporal | Founder, TrainWithShubham',
-    topicTitle: 'Coming Soon',
-    topicNote: 'Coming Soon',
+    topicTitle: 'Beyond Containers: Exploring Docker Sandboxes for AI Agents',
+    topicNote: 'Beyond Containers: Exploring Docker Sandboxes for AI Agents',
     meta: '',
     photoUrl: './assets/speakers/shubham-londhe.jpg',
     linkedinUrl: 'https://www.linkedin.com/in/shubhamlondhe1996/',
@@ -122,17 +122,17 @@ export const PANEL_DATA: {
 } = {
   kicker: '// PANEL DISCUSSION',
   headline: 'MEET OUR PANEL.',
-  statusBadge: '[12:00 – 12:30 PM IST]',
+  statusBadge: '[11:40 AM – 12:15 PM IST]',
   topicTitle: 'Coming Soon',
   seats: [
     {
       id: 'panel-mod',
       roleTag: 'MOD',
       slotLabel: 'M',
-      name: 'Disha Pure',
-      role: 'AWS SBG Leader | Symbiosis University',
-      photoUrl: './assets/panel/disha-pure.jpg',
-      linkedinUrl: 'https://www.linkedin.com/in/disha-pure-96b43b354/',
+      name: 'Mayuresh Muluk',
+      role: 'SDE @ BNY | Former Cloud Captain @ PICT',
+      photoUrl: './assets/panel/mayuresh-muluk.jpg',
+      linkedinUrl: 'https://www.linkedin.com/in/mayuresh-muluk/',
       isRevealed: true
     },
     {
@@ -163,6 +163,16 @@ export const PANEL_DATA: {
       role: 'Lead AI Engineer @ Carpe Diem',
       photoUrl: './assets/panel/dishant-gandhi.jpg',
       linkedinUrl: 'https://www.linkedin.com/in/dishant-gandhi/',
+      isRevealed: true
+    },
+    {
+      id: 'panel-04',
+      roleTag: 'PANEL',
+      slotLabel: '04',
+      name: 'Pranav Metil',
+      role: 'Infra @ Froncort AI',
+      photoUrl: './assets/panel/pranav-metil.jpg',
+      linkedinUrl: 'https://www.linkedin.com/in/pranav-metil/',
       isRevealed: true
     }
   ]
@@ -315,7 +325,9 @@ export class SpeakersController {
                         ? `<button type="button" class="panel-seat-action mono" data-jump-speaker="${seat.speakerId}">UP ^</button>`
                         : seat.isRevealed && seat.linkedinUrl
                           ? `<a href="${seat.linkedinUrl}" class="panel-seat-action mono" target="_blank" rel="noopener noreferrer" aria-label="${displayName} on LinkedIn">LINKEDIN -></a>`
-                          : `<span class="panel-seat-action is-idle mono">[ANNOUNCING SOON]</span>`
+                          : seat.isRevealed
+                            ? `<span class="panel-seat-action is-idle mono">[CONFIRMED]</span>`
+                            : `<span class="panel-seat-action is-idle mono">[ANNOUNCING SOON]</span>`
                       }
                     </div>
                   </div>

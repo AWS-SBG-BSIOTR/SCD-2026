@@ -205,7 +205,7 @@ const initApp = () => {
     new SpeakersController(speakersEl);
   }
 
-  // 8. Initialize 08:00 AM – 05:00 PM Master Schedule
+  // 8. Initialize 08:00 AM – 04:00 PM Master Schedule
   const scheduleEl = document.getElementById('schedule');
   if (scheduleEl) {
     controllers.push(new ScheduleController(scheduleEl));

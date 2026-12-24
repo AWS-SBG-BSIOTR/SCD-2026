@@ -26,46 +26,46 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
   {
     id: 'slot-03',
     timeStart: '09:20 AM',
-    timeEnd: '10:00 AM',
+    timeEnd: '09:55 AM',
     title: '01. Opening Keynote — Coming Soon',
     speaker: 'Vishal Alhat',
     track: 'KEYNOTE'
   },
   {
     id: 'slot-04',
-    timeStart: '10:00 AM',
-    timeEnd: '10:40 AM',
+    timeStart: '09:55 AM',
+    timeEnd: '10:30 AM',
     title: '02. From Single Agent to Multi-Agent Systems: Designing Collaborative AI Workflows on AWS',
     speaker: 'Abhishek Maurya',
     track: 'TECHNICAL'
   },
   {
     id: 'slot-05',
-    timeStart: '10:40 AM',
-    timeEnd: '11:20 AM',
+    timeStart: '10:30 AM',
+    timeEnd: '11:05 AM',
     title: '03. Agents Without Borders: Build Anywhere, Govern Centrally',
     speaker: 'Dr. Rahul Gaikwad',
     track: 'TECHNICAL'
   },
   {
     id: 'slot-06',
-    timeStart: '11:20 AM',
-    timeEnd: '12:00 PM',
+    timeStart: '11:05 AM',
+    timeEnd: '11:40 AM',
     title: '04. Software Development 2.0: The AI-DLC Era',
     speaker: 'Tribhuvan Mishra',
     track: 'TECHNICAL'
   },
   {
     id: 'slot-07',
-    timeStart: '12:00 PM',
-    timeEnd: '12:30 PM',
+    timeStart: '11:40 AM',
+    timeEnd: '12:15 PM',
     title: 'Panel Discussion — Coming Soon',
-    speaker: 'Disha Pure (Mod) · Sayan Moitra · Sanika Kotgire · Dishant Gandhi',
+    speaker: 'Mayuresh Muluk (Mod) · Sayan Moitra · Sanika Kotgire · Dishant Gandhi · Pranav Metil',
     track: 'PANEL'
   },
   {
     id: 'slot-08',
-    timeStart: '12:30 PM',
+    timeStart: '12:15 PM',
     timeEnd: '01:15 PM',
     title: 'Lunch & Networking',
     track: 'BREAK'
@@ -73,40 +73,47 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
   {
     id: 'slot-09',
     timeStart: '01:15 PM',
-    timeEnd: '01:55 PM',
+    timeEnd: '01:50 PM',
     title: '05. Git for Databases on AWS with Amazon Aurora Branching',
     speaker: 'Himanshu Sangshetti',
     track: 'TECHNICAL'
   },
   {
     id: 'slot-10',
-    timeStart: '01:55 PM',
+    timeStart: '01:50 PM',
+    timeEnd: '02:00 PM',
+    title: 'Audience Engagement & Live Quiz',
+    track: 'COMMUNITY'
+  },
+  {
+    id: 'slot-11',
+    timeStart: '02:00 PM',
     timeEnd: '02:35 PM',
     title: '06. Cloud Architecture and Infrastructure',
     speaker: 'Gangadhar Ure',
     track: 'TECHNICAL'
   },
   {
-    id: 'slot-11',
+    id: 'slot-12',
     timeStart: '02:35 PM',
-    timeEnd: '03:15 PM',
-    title: '07. Coming Soon',
+    timeEnd: '03:10 PM',
+    title: '07. Beyond Containers: Exploring Docker Sandboxes for AI Agents',
     speaker: 'Shubham Londhe',
     track: 'TECHNICAL'
   },
   {
-    id: 'slot-12',
-    timeStart: '03:15 PM',
+    id: 'slot-13',
+    timeStart: '03:10 PM',
     timeEnd: '03:30 PM',
-    title: 'Closing & Group Photo',
+    title: 'Closing Ceremony & Group Photo',
     speaker: 'All Attendees, Speakers & Core Team',
     track: 'COMMUNITY'
   },
   {
-    id: 'slot-13',
+    id: 'slot-14',
     timeStart: '03:30 PM',
     timeEnd: '04:00 PM',
-    title: 'Swag / Goodies & Wrap-up',
+    title: 'Swag Distribution & Wrap-up',
     track: 'COMMUNITY'
   }
 ];

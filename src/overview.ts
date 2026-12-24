@@ -57,9 +57,9 @@ export const WHY_ATTEND_DATA: WhyAttendCard[] = [
     desc: 'Curated AWS Community Day goodies, stickers, and builder swag packs prepared for participating attendees.'
   },
   {
-    index: '[06 // WORKSHOPS]',
-    title: 'Hands-On Cloud Learning',
-    desc: 'Explore 1–2 practical workshops, live serverless & GenAI architecture demos, and real-world engineering talks.'
+    index: '[06 // LIVE SESSIONS]',
+    title: 'Technical Talks & Panel',
+    desc: '7 single-track speaker sessions, an industry panel discussion, and live serverless, DevSecOps & GenAI demos.'
   }
 ];
 
