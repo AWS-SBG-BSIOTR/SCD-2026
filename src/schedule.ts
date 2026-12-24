@@ -59,7 +59,7 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     id: 'slot-07',
     timeStart: '11:40 AM',
     timeEnd: '12:15 PM',
-    title: 'Panel Discussion — Coming Soon',
+    title: 'Panel Discussion — The Next Generation of Builders: Skills, Scale & Careers in the AI Era',
     speaker: 'Mayuresh Muluk (Mod) · Sayan Moitra · Sanika Kotgire · Dishant Gandhi · Pranav Metil',
     track: 'PANEL'
   },
