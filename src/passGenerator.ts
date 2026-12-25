@@ -1,6 +1,6 @@
 import { sound } from './audio';
 
-const ALLOWED_ROLES = new Set(['STUDENT ATTENDEE', 'KEYNOTE SPEAKER', 'IT PROFESSIONAL']);
+const ALLOWED_ROLES = new Set(['STUDENT ATTENDEE', 'KEYNOTE SPEAKER', 'IT PROFESSIONAL', 'VOLUNTEER']);
 const ALLOWED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
 const MAX_IMAGE_DIMENSION = 8192;
@@ -154,6 +154,7 @@ export class PassGeneratorController {
                   <option value="STUDENT ATTENDEE" ${this.config.role === 'STUDENT ATTENDEE' ? 'selected' : ''}>STUDENT ATTENDEE</option>
                   <option value="KEYNOTE SPEAKER" ${this.config.role === 'KEYNOTE SPEAKER' ? 'selected' : ''}>KEYNOTE SPEAKER</option>
                   <option value="IT PROFESSIONAL" ${this.config.role === 'IT PROFESSIONAL' ? 'selected' : ''}>IT PROFESSIONAL</option>
+                  <option value="VOLUNTEER" ${this.config.role === 'VOLUNTEER' ? 'selected' : ''}>VOLUNTEER</option>
                 </select>
               </div>
 
@@ -234,7 +235,7 @@ export class PassGeneratorController {
                   </div>
 
                   <div class="pass-name-block">
-                    <span class="p-label">I AM ATTENDING // OFFICIAL BUILDER</span>
+                    <span class="p-label" id="pass-identity-label">${this.getIdentityHeadline(this.config.role)}</span>
                     <div class="pass-display-name" id="pass-name-display">
                       ${this.escapeHtml(this.config.name) || 'YOUR FULL NAME'}
                     </div>
@@ -369,11 +370,18 @@ export class PassGeneratorController {
     });
   }
 
+  private getIdentityHeadline(role: string): string {
+    return role === 'VOLUNTEER'
+      ? 'I AM VOLUNTEERING // AWS SCD PUNE 2026'
+      : 'I AM ATTENDING // OFFICIAL BUILDER';
+  }
+
   private updatePassDisplay() {
     const nameDisp = this.container.querySelector('#pass-name-display');
     const collegeDisp = this.container.querySelector('#pass-college-display');
     const roleDisp = this.container.querySelector('#pass-role-display');
     const tierDisp = this.container.querySelector('#pass-tier-display');
+    const identityLbl = this.container.querySelector('#pass-identity-label');
     const photoFrame = this.container.querySelector('#pass-photo-frame');
     const formThumb = this.container.querySelector('#form-photo-thumb');
     const pickBtn = this.container.querySelector<HTMLButtonElement>('#btn-choose-photo');
@@ -384,6 +392,7 @@ export class PassGeneratorController {
     if (collegeDisp) collegeDisp.textContent = this.config.college || 'YOUR INSTITUTION / UNIVERSITY';
     if (roleDisp) roleDisp.textContent = this.config.role;
     if (tierDisp) tierDisp.textContent = this.config.role;
+    if (identityLbl) identityLbl.textContent = this.getIdentityHeadline(this.config.role);
     if (photoFrame) photoFrame.innerHTML = this.renderPhotoMarkup();
     if (formThumb) {
       formThumb.innerHTML = this.renderFormThumbMarkup();
@@ -1245,7 +1254,7 @@ export class PassGeneratorController {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#5A554A';
     ctx.font = '700 16px "Space Mono", monospace';
-    ctx.fillText('I AM ATTENDING // OFFICIAL BUILDER', canvas.width / 2, 578);
+    ctx.fillText(this.getIdentityHeadline(this.config.role), canvas.width / 2, 578, 680);
 
     ctx.fillStyle = '#010101';
     ctx.font = '900 48px "Roboto Flex", sans-serif';
@@ -1319,7 +1328,9 @@ export class PassGeneratorController {
 
     const attendeeName = (this.config.name || 'STUDENT BUILDER').toUpperCase();
     const filename = this.getExportFilename(attendeeName);
-    const shareText = `Excited to attend AWS Student Community Day Pune 2026 on 27 Dec at Seasons 24, Wagholi! #AWSSCD2026 #AWSSBG #Pune`;
+    const shareText = this.config.role === 'VOLUNTEER'
+      ? `Excited to volunteer at AWS Student Community Day Pune 2026 on 27 Dec at Seasons 24, Wagholi! #AWSSCD2026 #AWSSBG #Pune`
+      : `Excited to attend AWS Student Community Day Pune 2026 on 27 Dec at Seasons 24, Wagholi! #AWSSCD2026 #AWSSBG #Pune`;
 
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
     if (blob && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
