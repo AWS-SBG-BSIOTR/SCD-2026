@@ -35,24 +35,24 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     id: 'slot-04',
     timeStart: '09:55 AM',
     timeEnd: '10:30 AM',
-    title: '02. From Single Agent to Multi-Agent Systems: Designing Collaborative AI Workflows on AWS',
-    speaker: 'Abhishek Maurya',
+    title: '02. Software Development 2.0: The AI-DLC Era',
+    speaker: 'Tribhuvan Mishra',
     track: 'TECHNICAL'
   },
   {
     id: 'slot-05',
     timeStart: '10:30 AM',
     timeEnd: '11:05 AM',
-    title: '03. Agents Without Borders: Build Anywhere, Govern Centrally',
-    speaker: 'Dr. Rahul Gaikwad',
+    title: '03. Git for Databases on AWS with Amazon Aurora Branching',
+    speaker: 'Himanshu Sangshetti',
     track: 'TECHNICAL'
   },
   {
     id: 'slot-06',
     timeStart: '11:05 AM',
     timeEnd: '11:40 AM',
-    title: '04. Software Development 2.0: The AI-DLC Era',
-    speaker: 'Tribhuvan Mishra',
+    title: '04. From Single Agent to Multi-Agent Systems: Designing Collaborative AI Workflows on AWS',
+    speaker: 'Abhishek Maurya',
     track: 'TECHNICAL'
   },
   {
@@ -74,8 +74,8 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     id: 'slot-09',
     timeStart: '01:15 PM',
     timeEnd: '01:50 PM',
-    title: '05. Git for Databases on AWS with Amazon Aurora Branching',
-    speaker: 'Himanshu Sangshetti',
+    title: '05. Agents Without Borders: Build Anywhere, Govern Centrally',
+    speaker: 'Dr. Rahul Gaikwad',
     track: 'TECHNICAL'
   },
   {
