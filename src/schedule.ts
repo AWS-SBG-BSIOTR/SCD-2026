@@ -27,7 +27,7 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     id: 'slot-03',
     timeStart: '09:20 AM',
     timeEnd: '09:55 AM',
-    title: '01. Opening Keynote — Coming Soon',
+    title: '01. Opening Keynote — From These Benches to the Cloud: Building Your AI Career with AWS',
     speaker: 'Vishal Alhat',
     track: 'KEYNOTE'
   },
