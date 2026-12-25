@@ -221,7 +221,7 @@ export class PassGeneratorController {
                 <!-- Header -->
                 <div class="pass-card-header">
                   <div class="header-brand">
-                    <span class="p-brand">AWS SCD BSIOTR 2026</span>
+                    <span class="p-brand">AWS SCD PUNE 2026</span>
                   </div>
                   <div class="header-tier-tag">
                     <span id="pass-tier-display" class="pass-tier-badge">${this.escapeHtml(this.config.role)}</span>
@@ -1184,7 +1184,7 @@ export class PassGeneratorController {
     ctx.fillStyle = '#010101';
     ctx.font = '700 28px "Space Mono", monospace';
     ctx.textAlign = 'left';
-    ctx.fillText('AWS SCD BSIOTR 2026', 50, 88);
+    ctx.fillText('AWS SCD PUNE 2026', 50, 88);
 
     ctx.fillStyle = '#010101';
     ctx.fillRect(50, 102, 260, 28);
