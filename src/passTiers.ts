@@ -63,13 +63,13 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
     id: 'tier-regular',
     number: '02',
     name: 'REGULAR PASS',
-    badge: 'ACTIVE NOW // PHASE 02 LIVE',
+    badge: 'PHASE 02 // SOLD OUT',
     price: '₹399',
-    priceSub: 'STANDARD IN-PERSON DELEGATE PASS',
-    tagline: 'Standard all-access conference pass with full-day keynotes, sessions, meals, swag & networking.',
-    isOpen: true,
-    variant: 'featured',
-    checkoutUrl: 'https://konfhub.com/aws-student-community-day-pune-2026',
+    priceSub: 'PHASE 02 CLOSED',
+    tagline: 'Phase 02 Regular Pass allocation has completely filled.',
+    isOpen: false,
+    isSoldOut: true,
+    variant: 'soldout',
     inclusions: [
       'Full-day access to the conference',
       'Breakfast and delicious lunch',
@@ -82,13 +82,13 @@ export const PASS_TIERS_DATA: PassTierCard[] = [
     id: 'tier-professional',
     number: '03',
     name: 'PROFESSIONAL PASS',
-    badge: 'ACTIVE NOW // PRIORITY TIER',
+    badge: 'PRIORITY TIER // SOLD OUT',
     price: '₹499',
-    priceSub: 'WORKING ENGINEERS & LEADERS',
-    tagline: 'Tailored for software engineers, architects, and tech professionals joining Pune’s cloud builder community.',
-    isOpen: true,
-    variant: 'pro',
-    checkoutUrl: 'https://konfhub.com/aws-student-community-day-pune-2026',
+    priceSub: 'ALL PASSES ALLOCATED',
+    tagline: 'All Professional Pass priority seats have been claimed.',
+    isOpen: false,
+    isSoldOut: true,
+    variant: 'soldout',
     highlightedPerk: 'Reserved seating',
     inclusions: [
       'Full-day access to the conference',
@@ -127,8 +127,8 @@ export class PassTiersController {
 
   private renderDefaultPricePillMarkup(): string {
     return `
-      <span class="price-status">REGULAR ₹399 · PRO ₹499</span>
-      <span class="price-platform">[BOTH TIERS NOW LIVE]</span>
+      <span class="price-status">ALL PASSES SOLD OUT</span>
+      <span class="price-platform">[REGISTRATION CLOSED]</span>
     `;
   }
 
@@ -150,7 +150,7 @@ export class PassTiersController {
 
         <!-- The Physical Perforated Ticket Stub Card -->
         <div class="ticket-stub-wrapper">
-          <div class="ticket-stub-card mono" id="ticket-stub-card">
+          <div class="ticket-stub-card mono is-all-sold-out" id="ticket-stub-card">
             <!-- Main Ticket Body (Left) -->
             <div class="ticket-main-body">
               <div class="ticket-ragged-edge-left" aria-hidden="true"></div>
@@ -192,14 +192,14 @@ export class PassTiersController {
 
               <!-- Action CTAs -->
               <div class="ticket-actions-row">
-                <a 
-                  href="${pass.konfhubUrl}" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="btn-brutalist btn-accent btn-ticket-konfhub"
-                  id="btn-konfhub-direct-link">
-                  REGISTER NOW ->
-                </a>
+                <button
+                  type="button"
+                  class="btn-brutalist tier-soldout-btn btn-ticket-konfhub"
+                  id="btn-konfhub-direct-link"
+                  disabled
+                  aria-disabled="true">
+                  SOLD OUT
+                </button>
                 <a href="#pass-generator" class="btn-brutalist btn-secondary btn-ticket-badge">
                   CUSTOMIZE YOUR BADGE FIRST [v]
                 </a>
@@ -210,10 +210,8 @@ export class PassTiersController {
             <div 
               class="ticket-perforation-divider" 
               id="ticket-perforation"
-              tabindex="0"
-              role="button"
-              aria-label="Tear admission ticket stub to register on KonfHub"
-              title="Click or drag down to tear ticket stub">
+              aria-label="Registration closed — all passes sold out"
+              title="All passes sold out">
               <div class="punch-notch punch-top"></div>
               <div class="perforation-dashed-line">
                 <div class="perforation-rip-fill" id="rip-fill"></div>
@@ -232,8 +230,8 @@ export class PassTiersController {
                 </svg>
               </div>
               <div class="perforation-label mono">
-                <span class="label-txt">TEAR HERE</span>
-                <span class="label-drag-hint">[PULL v]</span>
+                <span class="label-txt">SOLD OUT</span>
+                <span class="label-drag-hint">[CLOSED]</span>
               </div>
               <div class="tear-hint-pill mono" id="tear-hint-pill">
                 <span class="tear-hint-dot" aria-hidden="true"></span>
@@ -276,7 +274,7 @@ export class PassTiersController {
                 </div>
                 <div class="stub-row">
                   <span>STATUS:</span>
-                  <strong class="text-accent" id="stub-status-val">READY</strong>
+                  <strong class="text-accent" id="stub-status-val">CLOSED</strong>
                 </div>
               </div>
 
@@ -286,9 +284,11 @@ export class PassTiersController {
 
               <button 
                 type="button" 
-                class="btn-brutalist btn-accent w-full text-center stub-cta-btn"
-                id="btn-stub-konfhub-link">
-                TEAR & REGISTER ->
+                class="btn-brutalist tier-soldout-btn w-full text-center stub-cta-btn"
+                id="btn-stub-konfhub-link"
+                disabled
+                aria-disabled="true">
+                SOLD OUT
               </button>
             </div>
 
@@ -322,7 +322,7 @@ export class PassTiersController {
         <!-- 3 Pass Tiers Comparison Grid (Below the Tearable Ticket) -->
         <div class="pass-tiers-section mono" id="pass-tiers-grid">
           <div class="tiers-section-header">
-            <span class="tiers-tag">[PASS TIERS // REGULAR ₹399 &amp; PROFESSIONAL ₹499 OPEN]</span>
+            <span class="tiers-tag">[PASS TIERS // ALL PASSES SOLD OUT]</span>
             <span class="tiers-note">WHERE BUILDERS MEET. IDEAS EVOLVE. FUTURES BEGIN.</span>
           </div>
 
@@ -467,7 +467,10 @@ export class PassTiersController {
       );
     }
 
-    this.setupTearInteractions(signal);
+    const allSoldOut = PASS_TIERS_DATA.every(tier => tier.isSoldOut);
+    if (!allSoldOut) {
+      this.setupTearInteractions(signal);
+    }
   }
 
   private setupTearInteractions(signal: AbortSignal) {
@@ -766,11 +769,11 @@ export class PassTiersController {
       card.classList.add('is-stamp-active');
     };
 
-    const scheduleArmForCard = (card: HTMLElement) => {
+    const scheduleArmForCard = (card: HTMLElement, delayMs = 0) => {
       if (card.classList.contains('is-stamp-active')) return;
       const cardStillEntering =
         card.classList.contains('sr-init') && !card.classList.contains('sr-settled');
-      const settleLeadMs = cardStillEntering ? 120 : 20;
+      const settleLeadMs = (cardStillEntering ? 120 : 20) + delayMs;
       const timerId = window.setTimeout(() => {
         this.soldOutTriggerTimers.delete(timerId);
         triggerStamp(card, false);
@@ -778,7 +781,9 @@ export class PassTiersController {
       this.soldOutTriggerTimers.add(timerId);
     };
 
-    soldOutCards.forEach((card) => {
+    const cardIndexMap = new Map<HTMLElement, number>();
+    soldOutCards.forEach((card, index) => {
+      cardIndexMap.set(card, index);
       card.addEventListener(
         'click',
         () => {
@@ -800,7 +805,8 @@ export class PassTiersController {
           if (!entry.isIntersecting || entry.intersectionRatio < 0.45) continue;
           const card = (entry.target as HTMLElement).closest<HTMLElement>('.pass-tier-card.is-sold-out');
           if (!card) continue;
-          scheduleArmForCard(card);
+          const idx = cardIndexMap.get(card) ?? 0;
+          scheduleArmForCard(card, idx * 240);
         }
       },
       {

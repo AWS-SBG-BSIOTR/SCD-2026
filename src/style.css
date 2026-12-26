@@ -4967,6 +4967,15 @@ a.panel-seat-action:hover {
   cursor: not-allowed;
 }
 
+.ticket-stub-card.is-all-sold-out .ticket-perforation-divider {
+  cursor: default;
+}
+
+.ticket-stub-card.is-all-sold-out .perforation-scissor,
+.ticket-stub-card.is-all-sold-out .tear-hint-pill {
+  display: none;
+}
+
 .tier-soldout-btn {
   background-color: var(--color-cream-dark);
   color: rgba(1, 1, 1, 0.56);
