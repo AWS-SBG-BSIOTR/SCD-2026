@@ -11,6 +11,7 @@ export interface SpeakerSession {
   linkedinUrl?: string;
   isRevealed?: boolean;
   isKeynote?: boolean;
+  isUpdated?: boolean;
 }
 
 export interface PanelSeat {
@@ -66,14 +67,15 @@ export const SESSIONS_DATA: SpeakerSession[] = [
   {
     id: 'spk-04',
     badge: 'SPEAKER 04 // CONFIRMED',
-    title: 'Tribhuvan Mishra',
-    role: 'Forward Deployed Engineer @ Wipro | AWS Golden Jacket',
-    topicTitle: 'Software Development 2.0: The AI-DLC Era',
-    topicNote: 'Software Development 2.0: The AI-DLC Era',
+    title: 'Anand Mehta',
+    role: 'Founder & CEO @ FinOps AI Stack Advisory | AWS Community Builder',
+    topicTitle: "AI Engineer's Playbook: LLM Local to Production",
+    topicNote: "AI Engineer's Playbook: LLM Local to Production",
     meta: '',
-    photoUrl: './assets/speakers/tribhuvan-mishra.jpg',
-    linkedinUrl: 'https://www.linkedin.com/in/tribhuban4848',
-    isRevealed: true
+    photoUrl: './assets/speakers/anand-mehta.jpg',
+    linkedinUrl: 'https://www.linkedin.com/in/anandmehtafinops/',
+    isRevealed: true,
+    isUpdated: true
   },
   {
     id: 'spk-05',
@@ -180,10 +182,16 @@ export const PANEL_DATA: {
 
 export class SpeakersController {
   private container: HTMLElement;
+  private swapObserver: IntersectionObserver | null = null;
 
   constructor(container: HTMLElement) {
     this.container = container;
     this.render();
+  }
+
+  public destroy() {
+    this.swapObserver?.disconnect();
+    this.swapObserver = null;
   }
 
   private render() {
@@ -221,7 +229,7 @@ export class SpeakersController {
           ${SESSIONS_DATA.map(s => {
             const panelRole = panelRoleMap.get(s.id);
             return `
-            <div class="speaker-card ${s.isRevealed ? 'is-revealed' : ''} ${s.isKeynote ? 'is-keynote' : ''}" id="card-${s.id}">
+            <div class="speaker-card ${s.isRevealed ? 'is-revealed' : ''} ${s.isKeynote ? 'is-keynote' : ''} ${s.isUpdated ? 'is-updated' : ''}" id="card-${s.id}">
               <!-- Framed Speaker Portrait / Avatar Box -->
               <div class="speaker-photo-frame">
                 ${s.track ? `<span class="speaker-track-tag mono">[${s.track}]</span>` : ''}
@@ -239,6 +247,7 @@ export class SpeakersController {
                 <div class="speaker-kicker-row">
                   <span class="speaker-drop-tag mono">[${s.badge}]</span>
                   ${s.isKeynote ? `<span class="speaker-keynote-badge mono">KEYNOTE</span>` : ''}
+                  ${s.isUpdated ? `<span class="speaker-updated-badge mono">[UPDATED]</span>` : ''}
                 </div>
                 <h3 class="speaker-title">${s.title}</h3>
                 ${s.isRevealed ? `
@@ -361,5 +370,28 @@ export class SpeakersController {
         window.setTimeout(() => target.classList.remove('is-highlighted'), 1600);
       });
     });
+
+    // One-time brutalist flip/slide-in animation for swapped speaker card
+    const updatedCards = this.container.querySelectorAll<HTMLElement>('.speaker-card.is-updated');
+    if (updatedCards.length > 0) {
+      if (typeof IntersectionObserver !== 'undefined') {
+        this.swapObserver?.disconnect();
+        this.swapObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                const card = entry.target as HTMLElement;
+                card.classList.add('is-swap-in');
+                this.swapObserver?.unobserve(card);
+              }
+            }
+          },
+          { threshold: 0.2 }
+        );
+        updatedCards.forEach((card) => this.swapObserver?.observe(card));
+      } else {
+        updatedCards.forEach((card) => card.classList.add('is-swap-in'));
+      }
+    }
   }
 }

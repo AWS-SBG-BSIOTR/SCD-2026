@@ -2426,6 +2426,46 @@ footer {
   white-space: nowrap;
 }
 
+.speaker-updated-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0d0f12;
+  color: #FFFFFF;
+  border: 1.5px solid var(--color-vermilion);
+  box-shadow: 2px 2px 0px var(--color-vermilion);
+  padding: 2px 6px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  line-height: 1.1;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.speaker-card.is-updated.is-swap-in {
+  animation: speakerCardSwapIn 620ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes speakerCardSwapIn {
+  0% {
+    opacity: 0.35;
+    transform: perspective(900px) rotateX(18deg) translateY(18px);
+    border-color: var(--color-vermilion);
+    box-shadow: 6px 6px 0px var(--color-vermilion);
+  }
+  45% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(-4deg) translateY(-3px);
+    border-color: var(--color-vermilion);
+    box-shadow: 6px 6px 0px var(--color-vermilion);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+  }
+}
+
 .speaker-panel-tag {
   display: inline-flex;
   align-items: center;
@@ -4007,6 +4047,19 @@ a.panel-seat-action:hover {
   background-color: var(--color-vermilion);
   color: #FFFFFF;
   letter-spacing: 0.05em;
+}
+
+.badge-updated-slot {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  background-color: #0d0f12;
+  color: #FFFFFF;
+  border: 1px solid var(--color-vermilion);
+  letter-spacing: 0.06em;
+  vertical-align: middle;
 }
 
 /* ==========================================================================

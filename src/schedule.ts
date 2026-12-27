@@ -5,6 +5,7 @@ export interface ScheduleItem {
   title: string;
   speaker?: string;
   track: string;
+  isUpdated?: boolean;
 }
 
 export const SCHEDULE_DATA: ScheduleItem[] = [
@@ -35,9 +36,10 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     id: 'slot-04',
     timeStart: '09:55 AM',
     timeEnd: '10:30 AM',
-    title: '02. Software Development 2.0: The AI-DLC Era',
-    speaker: 'Tribhuvan Mishra',
-    track: 'TECHNICAL'
+    title: "02. AI Engineer's Playbook: LLM Local to Production",
+    speaker: 'Anand Mehta',
+    track: 'TECHNICAL',
+    isUpdated: true
   },
   {
     id: 'slot-05',
@@ -203,6 +205,7 @@ export class ScheduleController {
                     <div class="fb-col-time">
                       <span class="fb-time-range mono">${item.timeStart} — ${item.timeEnd}</span>
                       ${isLiveNow ? '<span class="badge-live-now mono">[● LIVE NOW]</span>' : ''}
+                      ${item.isUpdated ? '<span class="badge-updated-slot mono">[UPDATED]</span>' : ''}
                     </div>
 
                     <div class="fb-col-title">
