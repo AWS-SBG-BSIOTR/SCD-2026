@@ -124,7 +124,7 @@ export const PANEL_DATA: {
 } = {
   kicker: '// PANEL DISCUSSION',
   headline: 'MEET OUR PANEL.',
-  statusBadge: '[11:40 AM – 12:15 PM IST]',
+  statusBadge: '[11:40 AM – 12:30 PM IST]',
   topicTitle: 'The Next Generation of Builders: Skills, Scale & Careers in the AI Era',
   seats: [
     {
