@@ -3335,7 +3335,7 @@ a.panel-seat-action:hover {
 }
 
 .community-grid-tier {
-  grid-template-columns: repeat(2, minmax(0, 420px));
+  grid-template-columns: repeat(3, minmax(0, 360px));
 }
 
 .sponsor-logo-card {
@@ -3390,6 +3390,11 @@ a.panel-seat-action:hover {
   box-shadow: 6px 6px 0px #1B365D;
 }
 
+.sponsor-logo-card.card-cp-securityboat:hover {
+  border-color: #0284C7;
+  box-shadow: 6px 6px 0px #0284C7;
+}
+
 .sponsor-logo-card.tier-communitypartner .logo-frame {
   height: 82px;
   padding: 0;
@@ -3411,6 +3416,11 @@ a.panel-seat-action:hover {
 
 .sponsor-logo-img.logo-cp-genxcode {
   max-height: 82px;
+  max-width: 78%;
+}
+
+.sponsor-logo-img.logo-cp-securityboat {
+  max-height: 76px;
   max-width: 78%;
 }
 
@@ -7295,7 +7305,8 @@ a.panel-seat-action:hover {
 
   .sponsor-logo-img,
   .sponsor-logo-img.logo-cp-awsug,
-  .sponsor-logo-img.logo-cp-genxcode {
+  .sponsor-logo-img.logo-cp-genxcode,
+  .sponsor-logo-img.logo-cp-securityboat {
     max-height: 44px;
     max-width: 90%;
   }

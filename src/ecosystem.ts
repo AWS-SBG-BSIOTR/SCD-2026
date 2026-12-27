@@ -52,6 +52,13 @@ export const COMMUNITY_PARTNERS: SponsorPartnerItem[] = [
     category: 'COMMUNITY_PARTNER',
     tier: 'COMMUNITY PARTNER',
     logoUrl: './logos/genxcode-logo.png'
+  },
+  {
+    id: 'cp-securityboat',
+    name: 'SecurityBoat Community',
+    category: 'COMMUNITY_PARTNER',
+    tier: 'COMMUNITY PARTNER',
+    logoUrl: './logos/securityboat.png'
   }
 ];
 
