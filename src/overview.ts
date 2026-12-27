@@ -427,7 +427,7 @@ export class OverviewController {
         <div class="live-progress-row" aria-label="Event day progress">
           <span class="live-time-edge">08:00 AM</span>
           <div class="live-progress-track-wrap">
-            <div class="live-bot-runner mood-wrap-${mood}" id="live-bot-runner" style="left: clamp(26px, ${pct.toFixed(2)}%, calc(100% - 26px));">
+            <div class="live-bot-runner mood-wrap-${mood}" id="live-bot-runner" style="left: clamp(26px, ${pct.toFixed(2)}%, calc(100% - ${mood === 'swag' ? 40 : 28}px));">
               ${this.renderFloatingCloudSvg(mood)}
             </div>
             <div class="live-flag-marker">${this.renderFinishFlagSvg()}</div>
@@ -584,15 +584,14 @@ export class OverviewController {
         const trackEl = this.container.querySelector<HTMLElement>('#live-progress-bar-track');
         const botEl = this.container.querySelector<HTMLElement>('#live-bot-runner');
 
-        if (clockEl) clockEl.textContent = formattedTime;
-        if (pctEl) pctEl.textContent = `${pctRounded}% COMPLETE`;
-        if (fillEl) fillEl.style.width = `${pct.toFixed(2)}%`;
-        if (botEl) botEl.style.left = `clamp(26px, ${pct.toFixed(2)}%, calc(100% - 26px))`;
-        if (trackEl) trackEl.setAttribute('aria-valuenow', String(pctRounded));
-
         const active = this.getActiveSession(minutes);
         const activeId = active?.id ?? null;
         const mood = this.resolveMood(active, false);
+        if (clockEl) clockEl.textContent = formattedTime;
+        if (pctEl) pctEl.textContent = `${pctRounded}% COMPLETE`;
+        if (fillEl) fillEl.style.width = `${pct.toFixed(2)}%`;
+        if (botEl) botEl.style.left = `clamp(26px, ${pct.toFixed(2)}%, calc(100% - ${mood === 'swag' ? 40 : 28}px))`;
+        if (trackEl) trackEl.setAttribute('aria-valuenow', String(pctRounded));
         if (mood !== this.currentMood) {
           this.currentMood = mood;
           if (botEl) {

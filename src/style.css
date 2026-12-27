@@ -1243,6 +1243,10 @@ footer {
     padding: 16px 8px 88px;
   }
 
+  .ended-cloud-wrap {
+    margin-bottom: 12px;
+  }
+
   .ended-hub-btn {
     width: 100%;
     padding: 12px 18px;
@@ -1302,6 +1306,10 @@ footer {
 
 .live-bot-runner.mood-wrap-lunch {
   animation: cloudSleepFloat 3.6s ease-in-out infinite;
+}
+
+.live-bot-runner.mood-wrap-swag {
+  width: 62px;
 }
 
 .live-bot-runner.mood-wrap-quiz {
@@ -1542,6 +1550,12 @@ footer {
 }
 
 @media (max-width: 640px) {
+  .live-meta-right {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 0.68rem;
+  }
+
   .live-progress-row {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
@@ -1564,6 +1578,10 @@ footer {
   .ended-wrap-row {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .live-now-info {
+    flex: 1 1 auto;
   }
 
   .live-schedule-btn {
