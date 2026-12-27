@@ -36,7 +36,7 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
     id: 'slot-04',
     timeStart: '09:55 AM',
     timeEnd: '10:30 AM',
-    title: "02. AI Engineer's Playbook: LLM Local to Production",
+    title: '02. What Separates an AI Developer from an AI Engineer',
     speaker: 'Anand Mehta',
     track: 'TECHNICAL',
     isUpdated: true
