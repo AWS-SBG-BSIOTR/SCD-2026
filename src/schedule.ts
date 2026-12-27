@@ -68,13 +68,13 @@ export const SCHEDULE_DATA: ScheduleItem[] = [
   {
     id: 'slot-08',
     timeStart: '12:30 PM',
-    timeEnd: '01:15 PM',
+    timeEnd: '01:30 PM',
     title: 'Lunch & Networking',
     track: 'BREAK'
   },
   {
     id: 'slot-09',
-    timeStart: '01:15 PM',
+    timeStart: '01:30 PM',
     timeEnd: '01:50 PM',
     title: '05. Agents Without Borders: Build Anywhere, Govern Centrally',
     speaker: 'Dr. Rahul Gaikwad',
