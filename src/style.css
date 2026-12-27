@@ -4049,19 +4049,23 @@ a.panel-seat-action:hover {
 }
 
 .badge-live-now {
-  display: inline-block;
-  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0;
   padding: 2px 6px;
   font-size: 0.62rem;
   font-weight: 900;
   background-color: var(--color-vermilion);
   color: #FFFFFF;
   letter-spacing: 0.05em;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 .badge-updated-slot {
-  display: inline-block;
-  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0;
   padding: 2px 6px;
   font-size: 0.58rem;
   font-weight: 800;
@@ -4069,7 +4073,8 @@ a.panel-seat-action:hover {
   color: #FFFFFF;
   border: 1px solid var(--color-vermilion);
   letter-spacing: 0.06em;
-  vertical-align: middle;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -4086,7 +4091,7 @@ a.panel-seat-action:hover {
 /* Flightboard Table Header */
 .flightboard-table-header {
   display: grid;
-  grid-template-columns: 190px 1fr 120px;
+  grid-template-columns: 212px 1fr 120px;
   align-items: center;
   gap: 16px;
   background-color: var(--color-black);
@@ -4143,7 +4148,7 @@ a.panel-seat-action:hover {
 
 .fb-row-main {
   display: grid;
-  grid-template-columns: 190px 1fr 120px;
+  grid-template-columns: 212px 1fr 120px;
   align-items: center;
   gap: 16px;
   padding: 18px 22px;
@@ -4152,17 +4157,21 @@ a.panel-seat-action:hover {
 
 .fb-col-time {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 6px;
+  min-width: 0;
   font-size: 0.82rem;
   font-weight: 800;
   color: var(--color-black);
-  white-space: nowrap;
 }
 
 .fb-time-range {
+  flex: 0 0 100%;
   color: var(--color-black);
   font-weight: 800;
   letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .flightboard-table-header .fb-col-time {
@@ -6149,7 +6158,9 @@ a.panel-seat-action:hover {
 
   .fb-col-time {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 6px 8px;
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -6160,6 +6171,7 @@ a.panel-seat-action:hover {
   }
 
   .fb-time-range {
+    flex: 0 0 auto;
     color: var(--color-black);
     font-weight: 800;
     letter-spacing: 0.03em;
@@ -6752,7 +6764,7 @@ a.panel-seat-action:hover {
   }
 
   .badge-live-now {
-    margin-left: 6px;
+    margin-left: 0;
     font-size: 0.58rem;
   }
 
